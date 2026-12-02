@@ -11,10 +11,10 @@ import { testimonials, showTestimonialsSection } from '@/data/testimonials';
         <SectionHeading
           eyebrow="Testimonios"
           title="La confianza se construye caso por caso"
-          subtitle="Estos espacios están reservados para experiencias reales de clientes, publicadas únicamente con su autorización."
+          subtitle="Experiencias reales de clientes que confiaron su equipo a MR SmartPhone."
         />
 
-        <div class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-12 grid gap-4 md:grid-cols-2">
           {testimonials.map((testimonial, index) => (
             <figure
               class="card flex h-full flex-col p-6 shadow-[0_22px_50px_-40px_rgba(17,24,39,0.45)]"
@@ -23,17 +23,32 @@ import { testimonials, showTestimonialsSection } from '@/data/testimonials';
             >
               <div class="flex items-start justify-between gap-3">
                 <Icon name="Quote" size={26} class="text-brand-purple/70" />
-                {testimonial.isPlaceholder && (
-                  <span class="badge badge-neutral">Ejemplo</span>
+                {testimonial.recommended && (
+                  <span class="badge badge-purple">Recomendado</span>
                 )}
               </div>
 
-              <blockquote class="mt-5 flex-1 text-[0.92rem] leading-relaxed text-ink/80">
+              {testimonial.title && (
+                <h3 class="mt-5 text-[1rem] font-semibold tracking-[-0.02em] text-ink">
+                  {testimonial.title}
+                </h3>
+              )}
+
+              <blockquote
+                class:list={[
+                  'flex-1 text-[0.92rem] leading-relaxed text-ink/80',
+                  testimonial.title ? 'mt-2' : 'mt-5',
+                ]}
+              >
                 “{testimonial.quote}”
               </blockquote>
 
               {testimonial.rating !== null && (
-                <div class="mt-4 flex items-center gap-0.5" aria-label={`${testimonial.rating} de 5 estrellas`}>
+                <div
+                  class="mt-4 flex items-center gap-0.5"
+                  role="img"
+                  aria-label={`${testimonial.rating} de 5 estrellas`}
+                >
                   {Array.from({ length: 5 }).map((_, starIndex) => (
                     <Icon
                       name="Star"
@@ -50,19 +65,21 @@ import { testimonials, showTestimonialsSection } from '@/data/testimonials';
 
               <figcaption class="mt-6 flex items-center gap-3 border-t border-line pt-5">
                 <span class="flex h-10 w-10 items-center justify-center rounded-full bg-[#f6effd] text-[0.78rem] font-bold text-brand-purple">
-                  {testimonial.name
-                    .split(' ')
-                    .map((word) => word[0])
-                    .join('')
-                    .slice(0, 2)
-                    .toUpperCase()}
+                  {testimonial.anonymous ? (
+                    <Icon name="UserRound" size={17} />
+                  ) : (
+                    testimonial.name
+                      .split(' ')
+                      .map((word) => word[0])
+                      .join('')
+                      .slice(0, 2)
+                      .toUpperCase()
+                  )}
                 </span>
                 <div>
                   <p class="text-[0.86rem] font-semibold text-ink">{testimonial.name}</p>
                   <p class="mt-0.5 text-[0.72rem] text-ink-soft">
-                    {testimonial.isPlaceholder
-                      ? 'Testimonio de ejemplo'
-                      : 'Cliente verificado'}
+                    {testimonial.isPlaceholder ? 'Testimonio de ejemplo' : 'Reseña de cliente'}
                   </p>
                 </div>
               </figcaption>
@@ -72,7 +89,7 @@ import { testimonials, showTestimonialsSection } from '@/data/testimonials';
 
         <p class="mt-6 flex items-center justify-center gap-2 text-center text-[0.78rem] text-ink/70">
           <Icon name="Info" size={14} class="shrink-0" />
-          Reemplaza estos textos cuando tengas testimonios reales autorizados.
+          Reseñas compartidas por clientes de MR SmartPhone.
         </p>
       </div>
     </section>

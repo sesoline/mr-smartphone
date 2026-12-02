@@ -126,7 +126,7 @@ Todo lo relacionado con el negocio vive en **`src/data/business.ts`**. No escrib
 
 1. **Dominio final:** `https://mrsmartphone.example` sigue siendo el placeholder. Actualízalo en `astro.config.mjs`, `business.ts` y `robots.txt`.
 2. **Días y festivos:** confirmar si el horario aplica de lunes a sábado y si hay atención dominical o en festivos.
-3. **Productos y testimonios:** los actuales son ejemplos y están marcados como tal.
+3. **Productos:** las tarjetas de equipos siguen siendo ejemplos; los testimonios ya son reseñas reales.
 4. **Fotografías reales del taller:** recomendado reemplazar las imágenes actuales.
 
 Las banderas `isPlaceholder` de WhatsApp y dirección ya están en `false`; por eso el JSON-LD publica `telephone`, `address`, `geo` y `hasMap`. Si cambias el número o la dirección, actualiza también esas banderas.
@@ -230,9 +230,14 @@ Mantén `available: false` si el equipo ya no está en stock o elimina el objeto
 ### Testimonios — `src/data/testimonials.ts`
 
 - `showTestimonialsSection` permite ocultar la sección.
-- Los textos actuales son **ejemplos** y están marcados como tal.
-- Publica testimonios solo con autorización del cliente.
+- Contiene las **4 reseñas reales** proporcionadas por el negocio.
+- Los nombres se muestran como “Cliente” porque no se entregaron nombres o iniciales autorizados. Puedes reemplazarlos cuando los tengas.
+- `title` es el título editorial de la reseña; el cuarto testimonio no trae título.
+- `recommended: true` muestra la etiqueta “Recomendado”.
+- `anonymous: true` muestra un icono de usuario en lugar de iniciales.
 - `rating` acepta un número de 1 a 5 o `null` para no mostrar estrellas.
+- Se corrigieron errores ortográficos menores sin cambiar el sentido de las reseñas.
+- Publica testimonios solo con autorización del cliente.
 
 ### FAQ — `src/data/faq.ts`
 
@@ -360,7 +365,7 @@ Wrangler pedirá autenticación la primera vez.
 - [x] Horario configurado (confirmar domingos y festivos).
 - [ ] Dominio actualizado en `astro.config.mjs`, `business.ts` y `robots.txt`.
 - [ ] Inventario real cargado (o sección ocultada).
-- [ ] Testimonios reales con autorización (o sección ocultada).
+- [x] Testimonios reales cargados (4 reseñas).
 - [ ] Fotografías reales del taller (recomendado).
 - [x] Correo, Instagram, Facebook y TikTok configurados.
 - [x] Contenido de ventas, accesorios y financiación cargado.

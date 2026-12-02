@@ -1,46 +1,67 @@
 export interface Testimonial {
   id: string;
+  /** Título editorial de la reseña (opcional). */
+  title?: string;
   /** Nombre o iniciales del cliente. */
   name: string;
-  /** Texto del testimonio. */
+  /** Texto de la reseña. */
   quote: string;
   /** Calificación de 1 a 5. Déjala en null si no hay reseña verificada. */
   rating: number | null;
+  /** Muestra una etiqueta “Recomendado”. */
+  recommended?: boolean;
+  /** Muestra un icono de usuario en lugar de iniciales. */
+  anonymous?: boolean;
   /** Marca los testimonios de ejemplo para no presentarlos como reales. */
   isPlaceholder: boolean;
 }
 
 /**
- * ⚠️ TESTIMONIOS DE EJEMPLO
- * No inventes reseñas. Cuando tengas testimonios reales (con autorización
- * del cliente), reemplaza el texto y cambia `isPlaceholder` a false.
- * Si el arreglo está vacío, la sección se oculta automáticamente.
+ * Reseñas reales compartidas por el negocio.
+ * Los nombres se muestran como “Cliente” porque no se proporcionaron
+ * nombres o iniciales autorizados.
  */
 export const showTestimonialsSection = true;
 
 export const testimonials: Testimonial[] = [
   {
-    id: 'ejemplo-1',
-    name: 'Cliente ejemplo',
+    id: 'atencion-confianza',
+    title: 'Buena atención y confianza',
+    name: 'Cliente',
     quote:
-      'Espacio reservado para un testimonio real. Aquí aparecerá la experiencia del cliente con el diagnóstico y la reparación de su equipo.',
-    rating: null,
-    isPlaceholder: true,
+      'Llevé mi celular porque estaba fallando y la verdad, muy buena atención. Me explicaron qué tenía, me dieron una solución y quedó funcionando súper bien. Se nota que saben lo que hacen. ¡Muy recomendados!',
+    rating: 5,
+    recommended: true,
+    anonymous: true,
+    isPlaceholder: false,
   },
   {
-    id: 'ejemplo-2',
-    name: 'Cliente ejemplo',
+    id: 'reparacion-cumplimiento',
+    title: 'Reparación y cumplimiento',
+    name: 'Cliente',
     quote:
-      'Espacio reservado para un testimonio real. Puedes incluir el nombre o las iniciales del cliente y una breve descripción de su caso.',
-    rating: null,
-    isPlaceholder: true,
+      'Tenía un problema con mi Samsung y ya estaba preocupado porque no me funcionaba bien y en otro lado me habían dicho que era mejor comprar un celular nuevo. Marlon lo revisó, el arreglo no salió caro y quedó funcionando ok. ¡Volvería sin pensarlo!',
+    rating: 5,
+    anonymous: true,
+    isPlaceholder: false,
   },
   {
-    id: 'ejemplo-3',
-    name: 'Cliente ejemplo',
+    id: 'carga-iphone',
+    title: 'Soluciones cuando más se necesitan',
+    name: 'Cliente',
     quote:
-      'Espacio reservado para un testimonio real. Reemplaza este texto cuando tengas la autorización del cliente para publicarlo.',
-    rating: null,
-    isPlaceholder: true,
+      'Se me había presentado un problema con la carga de mi iPhone y pensé que me tocaba comprar otro. Por fortuna encontré este servicio técnico. Salió muy barato y me atendieron muy bien, encontraron el problema y me dieron solución frente a mí, sin tener que dejar nada. ¡Buena atención y trabajo de calidad!',
+    rating: 5,
+    anonymous: true,
+    isPlaceholder: false,
+  },
+  {
+    id: 'tecnico-aliado',
+    name: 'Cliente',
+    quote:
+      'Llevé mi celular porque tenía un daño que necesitaba un equipo especializado para poder repararlo. Marlon me explicó la situación y me ayudó gestionando el arreglo con uno de sus técnicos aliados. Lo mejor fue que me salió mucho más económico que si hubiera ido directamente por mi cuenta. La verdad, se nota que busca ayudar al cliente y no simplemente cobrar por cobrar. ¡Mis próximos arreglos los hago con él, porque maneja muy buenos precios y es de confianza!',
+    rating: 5,
+    anonymous: true,
+    isPlaceholder: false,
   },
 ];
