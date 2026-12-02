@@ -1,0 +1,199 @@
+---
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Icon from '@/components/ui/Icon.astro';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon.astro';
+import { business } from '@/data/business';
+import {
+  getGoogleMapsDirectionsUrl,
+  getGoogleMapsEmbedUrl,
+  getGoogleMapsPlaceUrl,
+  getWazeUrl,
+} from '@/utils/maps';
+import { whatsappUrl } from '@/utils/whatsapp';
+
+const waLocation = whatsappUrl(business.whatsappMessages.location);
+const directionsUrl = getGoogleMapsDirectionsUrl();
+const placeUrl = getGoogleMapsPlaceUrl();
+const wazeUrl = getWazeUrl();
+const embedUrl = getGoogleMapsEmbedUrl();
+const showAddress = !business.address.isPlaceholder;
+---
+
+<section id="ubicacion" class="bg-white py-20 sm:py-24 lg:py-28">
+  <div class="container-site">
+    <SectionHeading
+      align="left"
+      eyebrow="Ubicación y contacto"
+      title="Estamos para ayudarte"
+      subtitle="Escríbenos por WhatsApp, coordina tu visita y lleva tu equipo a revisión."
+    />
+
+    <div class="mt-10 grid gap-4 lg:grid-cols-12">
+      <div class="card p-6 sm:p-8 lg:col-span-5" data-reveal>
+        <ul class="space-y-6">
+          <li class="flex gap-3.5">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f6effd] text-brand-purple">
+              <Icon name="MapPin" size={19} />
+            </span>
+            <div>
+              <p class="text-[0.72rem] font-bold uppercase tracking-[0.14em] text-ink-soft">
+                Dirección
+              </p>
+              {showAddress ? (
+                <p class="mt-1.5 text-[0.92rem] font-medium leading-relaxed text-ink">
+                  {business.address.street}
+                  <br />
+                  {business.address.city}
+                  {business.address.region && `, ${business.address.region}`}
+                </p>
+              ) : (
+                <p class="mt-1.5 text-[0.92rem] font-medium leading-relaxed text-ink">
+                  Atención en el taller
+                  <span class="mt-1 block text-[0.82rem] font-normal text-ink-soft">
+                    Escríbenos y te compartimos la dirección exacta.
+                  </span>
+                </p>
+              )}
+            </div>
+          </li>
+
+          <li class="flex gap-3.5">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f6effd] text-brand-purple">
+              <Icon name="Clock" size={19} />
+            </span>
+            <div>
+              <p class="text-[0.72rem] font-bold uppercase tracking-[0.14em] text-ink-soft">
+                Horario
+              </p>
+              <ul class="mt-1.5 space-y-1">
+                {business.hours.map((schedule) => (
+                  <li class="flex flex-wrap items-baseline gap-x-2 text-[0.88rem] text-ink">
+                    <span class="font-medium">{schedule.days}</span>
+                    <span class="text-ink-soft">· {schedule.hours}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+
+          <li class="flex gap-3.5">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f6effd] text-brand-purple">
+              <WhatsAppIcon class="h-[19px] w-[19px]" />
+            </span>
+            <div>
+              <p class="text-[0.72rem] font-bold uppercase tracking-[0.14em] text-ink-soft">
+                WhatsApp
+              </p>
+              <a
+                href={waLocation}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-1.5 inline-block text-[0.92rem] font-medium text-ink transition-colors hover:text-brand-purple"
+              >
+                {business.whatsapp.display}
+              </a>
+            </div>
+          </li>
+        </ul>
+
+        <div class="mt-8 flex flex-col gap-2.5 border-t border-line pt-6 sm:flex-row sm:flex-wrap">
+          {directionsUrl ? (
+            <a
+              href={directionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-sm"
+            >
+              <Icon name="Navigation" size={17} />
+              Cómo llegar
+            </a>
+          ) : (
+            <a
+              href={waLocation}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-sm"
+            >
+              <WhatsAppIcon class="h-[17px] w-[17px]" />
+              Solicitar ubicación
+            </a>
+          )}
+
+          {wazeUrl ? (
+            <a
+              href={wazeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary btn-sm"
+            >
+              <Icon name="Navigation" size={16} />
+              Abrir en Waze
+            </a>
+          ) : (
+            <a
+              href={waLocation}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary btn-sm"
+            >
+              <Icon name="Clock" size={16} />
+              Consultar horarios
+            </a>
+          )}
+
+          {placeUrl && (
+            <a
+              href={placeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary btn-sm"
+            >
+              <Icon name="MapPin" size={16} />
+              Ver mapa
+            </a>
+          )}
+        </div>
+
+        <p class="mt-5 flex items-center gap-2 border-t border-line pt-5 text-[0.76rem] leading-relaxed text-ink-soft">
+          <Icon name="Info" size={14} class="shrink-0 text-brand-purple" />
+          Escríbenos antes de tu visita para confirmar disponibilidad.
+        </p>
+      </div>
+
+      <div class="lg:col-span-7" data-reveal style="--reveal-delay: 80ms">
+        {embedUrl ? (
+          <iframe
+            src={embedUrl}
+            title={`Ubicación de ${business.name} en Google Maps`}
+            class="h-[360px] w-full rounded-[1.4rem] border border-line lg:h-full lg:min-h-[460px]"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        ) : (
+          <div class="map-pattern flex h-[360px] w-full flex-col items-center justify-center rounded-[1.4rem] border border-line p-8 text-center lg:h-full lg:min-h-[460px]">
+            <span class="flex h-14 w-14 items-center justify-center rounded-full bg-white text-brand-purple shadow-[0_18px_36px_-24px_rgba(17,24,39,0.5)] ring-1 ring-line">
+              <Icon name="MapPin" size={26} />
+            </span>
+            <p class="mt-5 text-[1.02rem] font-semibold text-ink">
+              Ubicación exacta por WhatsApp
+            </p>
+            <p class="mt-2 max-w-xs text-[0.86rem] leading-relaxed text-ink-soft">
+              Escríbenos y te compartimos la dirección, el punto de referencia y el horario
+              disponible.
+            </p>
+            <a
+              href={waLocation}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary btn-sm mt-5"
+            >
+              <WhatsAppIcon class="h-[17px] w-[17px]" />
+              Solicitar ubicación
+            </a>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

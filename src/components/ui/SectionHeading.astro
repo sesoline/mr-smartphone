@@ -1,0 +1,45 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  subtitle?: string;
+  align?: 'center' | 'left';
+  class?: string;
+  id?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  subtitle,
+  align = 'center',
+  class: className = '',
+  id,
+} = Astro.props;
+
+const isCenter = align === 'center';
+---
+
+<header
+  class:list={[
+    'max-w-2xl',
+    isCenter && 'mx-auto text-center',
+    className,
+  ]}
+  data-reveal
+>
+  <p class="eyebrow">{eyebrow}</p>
+  <h2 id={id} class="h2 mt-3.5">{title}</h2>
+  {
+    subtitle && (
+      <p
+        class:list={[
+          'mt-4 text-[1.02rem] leading-relaxed text-ink-soft',
+          isCenter && 'mx-auto max-w-2xl',
+        ]}
+      >
+        {subtitle}
+      </p>
+    )
+  }
+</header>

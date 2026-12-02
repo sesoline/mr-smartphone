@@ -1,0 +1,136 @@
+---
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Icon from '@/components/ui/Icon.astro';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon.astro';
+import { repairTips } from '@/data/repairTips';
+import { business } from '@/data/business';
+import { whatsappTipUrl, whatsappUrl } from '@/utils/whatsapp';
+
+const waGeneral = whatsappUrl(business.whatsappMessages.diagnosis);
+---
+
+<section id="consejos" class="bg-surface py-20 sm:py-24 lg:py-28">
+  <div class="container-site">
+    <div class="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
+      <SectionHeading
+        align="left"
+        eyebrow="Consejos útiles"
+        title="Qué hacer cuando tu celular falla"
+        subtitle="Guías breves para actuar con calma y evitar daños mayores. Ante cualquier duda, un diagnóstico profesional siempre es la mejor decisión."
+        class="max-w-xl"
+      />
+
+      <div
+        class="flex shrink-0 flex-col items-start gap-3 rounded-2xl border border-line bg-white p-5 sm:flex-row sm:items-center lg:max-w-xs"
+        data-reveal
+      >
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f6effd] text-brand-purple">
+          <Icon name="Headset" size={20} />
+        </span>
+        <div>
+          <p class="text-sm font-semibold text-ink">¿Tu caso es diferente?</p>
+          <a
+            href={waGeneral}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-1 inline-flex items-center gap-1.5 text-[0.82rem] font-semibold text-brand-purple hover:text-brand-violet"
+          >
+            Cuéntanos qué pasa
+            <Icon name="ArrowRight" size={14} />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 grid items-start gap-3.5 lg:mt-12 lg:grid-cols-2">
+      {
+        repairTips.map((tip, index) => (
+          <details
+            class="card group overflow-hidden transition-colors duration-300 open:border-[#e3d4f5] open:shadow-[0_24px_48px_-38px_rgba(17,24,39,0.4)]"
+            open={index === 0}
+            data-reveal
+            style={`--reveal-delay: ${(index % 2) * 70}ms`}
+          >
+            <summary class="flex items-start gap-3.5 p-5 transition-colors hover:bg-surface-2 sm:p-6">
+              <span class="icon-tile h-10 w-10 rounded-[11px]">
+                <Icon name={tip.icon} size={19} strokeWidth={1.6} />
+              </span>
+
+              <span class="min-w-0 flex-1 pt-0.5">
+                <span class="block text-[0.98rem] font-semibold leading-snug text-ink">
+                  {tip.title}
+                </span>
+                <span class="mt-1 block text-[0.8rem] leading-snug text-ink-soft">
+                  Ver qué hacer y qué evitar
+                </span>
+              </span>
+
+              <span class="accordion-plus mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line bg-white text-ink-soft">
+                <Icon name="ChevronDown" size={16} />
+              </span>
+            </summary>
+
+            <div class="accordion-body border-t border-line px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
+              <p class="text-[0.88rem] leading-relaxed text-ink-soft">{tip.summary}</p>
+
+              <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                <div class="rounded-xl border border-[#e0f0e5] bg-[#f3faf5] p-3.5">
+                  <p class="flex items-center gap-1.5 text-[0.75rem] font-bold uppercase tracking-[0.08em] text-[#15803d]">
+                    <Icon name="Check" size={14} strokeWidth={2.4} />
+                    Qué hacer
+                  </p>
+                  <ul class="mt-2.5 space-y-2">
+                    {tip.do.map((item) => (
+                      <li class="flex gap-2 text-[0.82rem] leading-snug text-ink/80">
+                        <span class="mt-[0.42rem] h-1 w-1 shrink-0 rounded-full bg-[#15803d]/70"></span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="rounded-xl border border-[#f6e3e3] bg-[#fdf4f4] p-3.5">
+                  <p class="flex items-center gap-1.5 text-[0.75rem] font-bold uppercase tracking-[0.08em] text-[#b91c1c]">
+                    <Icon name="TriangleExclamationPoint" size={14} strokeWidth={2.2} />
+                    Qué evitar
+                  </p>
+                  <ul class="mt-2.5 space-y-2">
+                    {tip.avoid.map((item) => (
+                      <li class="flex gap-2 text-[0.82rem] leading-snug text-ink/80">
+                        <span class="mt-[0.42rem] h-1 w-1 shrink-0 rounded-full bg-[#b91c1c]/60"></span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              {tip.note && (
+                <p class="mt-3 flex gap-2 text-[0.78rem] leading-relaxed text-ink-soft">
+                  <Icon name="Info" size={14} class="mt-0.5 shrink-0 text-brand-purple" />
+                  {tip.note}
+                </p>
+              )}
+
+              <a
+                href={whatsappTipUrl(tip.title)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-4 inline-flex items-center gap-2 text-[0.84rem] font-semibold text-brand-purple transition-colors hover:text-brand-violet"
+              >
+                <WhatsAppIcon class="h-[16px] w-[16px]" />
+                Consultar este caso
+                <Icon name="ArrowRight" size={14} />
+              </a>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+
+    <p class="mt-6 flex items-center justify-center gap-2 text-center text-[0.78rem] text-ink/70">
+      <Icon name="Info" size={14} class="shrink-0" />
+      Estos consejos son orientativos y no reemplazan un diagnóstico presencial.
+    </p>
+  </div>
+</section>

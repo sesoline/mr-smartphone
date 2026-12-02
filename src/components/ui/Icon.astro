@@ -1,0 +1,116 @@
+---
+import {
+  Smartphone,
+  BatteryCharging,
+  Plug,
+  CircuitBoard,
+  Terminal,
+  ScanSearch,
+  LifeBuoy,
+  Handshake,
+  ShieldCheck,
+  Wrench,
+  UserRound,
+  Droplets,
+  Power,
+  BatteryExclamationPoint,
+  MonitorSmartphone,
+  Thermometer,
+  Gauge,
+  Volume2,
+  Signal,
+  Bug,
+  MapPin,
+  Clock,
+  Navigation,
+  MessageCircle,
+  Menu,
+  X,
+  ChevronDown,
+  ArrowRight,
+  ArrowDown,
+  Check,
+  TriangleExclamationPoint,
+  Quote,
+  Star,
+  Sparkles,
+  Info,
+  ExternalLink,
+  Store,
+  BadgeCheck,
+  Phone,
+  Mail,
+  Headset,
+  PackageCheck,
+} from '@lucide/astro';
+
+/**
+ * Mapa de iconos permitidos. Mantener el nombre en los archivos de datos
+ * y agregar aquí solo los iconos que se utilicen.
+ */
+const iconMap = {
+  Smartphone,
+  BatteryCharging,
+  Plug,
+  CircuitBoard,
+  Terminal,
+  ScanSearch,
+  LifeBuoy,
+  Handshake,
+  ShieldCheck,
+  Wrench,
+  UserRound,
+  Droplets,
+  Power,
+  BatteryExclamationPoint,
+  MonitorSmartphone,
+  Thermometer,
+  Gauge,
+  Volume2,
+  Signal,
+  Bug,
+  MapPin,
+  Clock,
+  Navigation,
+  MessageCircle,
+  Menu,
+  X,
+  ChevronDown,
+  ArrowRight,
+  ArrowDown,
+  Check,
+  TriangleExclamationPoint,
+  Quote,
+  Star,
+  Sparkles,
+  Info,
+  ExternalLink,
+  Store,
+  BadgeCheck,
+  Phone,
+  Mail,
+  Headset,
+  PackageCheck,
+} as const;
+
+export type IconName = keyof typeof iconMap;
+
+interface Props {
+  name: IconName | string;
+  size?: number;
+  strokeWidth?: number;
+  class?: string;
+}
+
+const { name, size = 24, strokeWidth = 1.7, class: className = '' } = Astro.props;
+
+const IconComponent = iconMap[name as IconName] ?? Smartphone;
+---
+
+<IconComponent
+  size={size}
+  stroke-width={strokeWidth}
+  class={className}
+  aria-hidden="true"
+  focusable="false"
+/>

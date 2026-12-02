@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import { galleryItems } from '@/data/gallery';
+---
+
+<section id="trabajo" class="bg-white py-20 sm:py-24 lg:py-28">
+  <div class="container-site">
+    <SectionHeading
+      eyebrow="Nuestro trabajo"
+      title="Así trabajamos"
+      subtitle="Herramientas de precisión, orden y cuidado en cada equipo que pasa por el taller."
+    />
+
+    <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-[300px_300px]">
+      {
+        galleryItems.map((item, index) => (
+          <figure
+            class:list={[
+              'group relative overflow-hidden rounded-[1.4rem] border border-line bg-surface',
+              index === 0
+                ? 'aspect-[4/3] sm:col-span-2 sm:aspect-[16/10] lg:col-span-2 lg:row-span-2 lg:aspect-auto'
+                : 'aspect-[4/3] lg:aspect-auto',
+            ]}
+            data-reveal
+            style={`--reveal-delay: ${index * 80}ms`}
+          >
+            <Image
+              src={item.image}
+              alt={item.alt}
+              class:list={[
+                'h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]',
+                item.positionClass,
+              ]}
+              widths={index === 0 ? [640, 900, 1200, 1500] : [420, 640, 840]}
+              sizes={
+                index === 0
+                  ? '(min-width: 1024px) 800px, (min-width: 640px) 92vw, 92vw'
+                  : '(min-width: 1024px) 390px, (min-width: 640px) 45vw, 92vw'
+              }
+              loading="lazy"
+              format="webp"
+              quality={80}
+            />
+
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent p-5 pt-14">
+              <figcaption class="text-[0.85rem] font-semibold text-white">
+                {item.title}
+              </figcaption>
+            </div>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

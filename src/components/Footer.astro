@@ -1,0 +1,190 @@
+---
+import Logo from '@/components/ui/Logo.astro';
+import Icon from '@/components/ui/Icon.astro';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon.astro';
+import { business, currentYear } from '@/data/business';
+import { services } from '@/data/services';
+import { whatsappUrl } from '@/utils/whatsapp';
+
+const waGeneral = whatsappUrl(business.whatsappMessages.general);
+const navItems = [
+  { id: 'inicio', label: 'Inicio' },
+  { id: 'servicios', label: 'Servicios' },
+  { id: 'consejos', label: 'Consejos' },
+  { id: 'equipos', label: 'Equipos' },
+  { id: 'nosotros', label: 'Nosotros' },
+  { id: 'ubicacion', label: 'Ubicación' },
+];
+
+const socials = [
+  { key: 'instagram', label: 'Instagram', url: business.social.instagram },
+  { key: 'facebook', label: 'Facebook', url: business.social.facebook },
+  { key: 'tiktok', label: 'TikTok', url: business.social.tiktok },
+].filter((social) => social.url);
+
+const showAddress = !business.address.isPlaceholder;
+---
+
+<footer class="bg-[#0b1220] text-white/65">
+  <div class="container-site py-14 lg:py-16">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-8">
+      <div class="lg:col-span-4">
+        <a href="/#inicio" class="inline-block">
+          <Logo theme="light" size="md" />
+          <span class="sr-only">Ir al inicio</span>
+        </a>
+
+        <p class="mt-5 max-w-xs text-sm leading-relaxed">
+          {business.description}
+        </p>
+
+        <a
+          href={waGeneral}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-white/80"
+        >
+          <WhatsAppIcon class="h-[18px] w-[18px]" />
+          Escríbenos por WhatsApp
+        </a>
+
+        {
+          socials.length > 0 && (
+            <ul class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+              {socials.map((social) => (
+                <li>
+                  <a
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 text-sm transition-colors hover:text-white"
+                  >
+                    {social.label}
+                    <Icon name="ExternalLink" size={13} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+
+      <nav class="lg:col-span-2" aria-label="Navegación del pie de página">
+        <h2 class="text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-white">
+          Navegación
+        </h2>
+        <ul class="mt-4 space-y-2.5">
+          {
+            navItems.map((item) => (
+              <li>
+                <a
+                  href={`/#${item.id}`}
+                  class="text-sm transition-colors hover:text-white"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="lg:col-span-3">
+        <h2 class="text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-white">
+          Servicios
+        </h2>
+        <ul class="mt-4 space-y-2.5">
+          {
+            services.slice(0, 5).map((service) => (
+              <li>
+                <a
+                  href="/#servicios"
+                  class="text-sm transition-colors hover:text-white"
+                >
+                  {service.title}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <h2 class="text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-white">
+          Contacto
+        </h2>
+        <ul class="mt-4 space-y-3.5 text-sm">
+          <li class="flex gap-2.5">
+            <Icon name="MapPin" size={17} class="mt-0.5 shrink-0 text-white/50" />
+            <span>
+              {
+                showAddress ? (
+                  <>
+                    {business.address.street}
+                    <br />
+                    {business.address.city}
+                  </>
+                ) : (
+                  'Escríbenos para conocer la dirección exacta.'
+                )
+              }
+            </span>
+          </li>
+
+          <li class="flex gap-2.5">
+            <Icon name="Clock" size={17} class="mt-0.5 shrink-0 text-white/50" />
+            <span>
+              {
+                business.hours.map((schedule) => (
+                  <>
+                    {schedule.days}: {schedule.hours}
+                    <br />
+                  </>
+                ))
+              }
+            </span>
+          </li>
+
+          <li class="flex gap-2.5">
+            <WhatsAppIcon class="mt-0.5 h-[17px] w-[17px] shrink-0 text-white/50" />
+            <a
+              href={waGeneral}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="transition-colors hover:text-white"
+            >
+              {business.whatsapp.display}
+            </a>
+          </li>
+
+          {
+            business.email && (
+              <li class="flex gap-2.5">
+                <Icon name="Mail" size={17} class="mt-0.5 shrink-0 text-white/50" />
+                <a
+                  href={`mailto:${business.email}`}
+                  class="transition-colors hover:text-white"
+                >
+                  {business.email}
+                </a>
+              </li>
+            )
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>© {currentYear} {business.name}. Todos los derechos reservados.</p>
+      <p class="max-w-md sm:text-center">
+        Las marcas mencionadas pertenecen a sus respectivos propietarios.
+      </p>
+      <a href="/#inicio" class="inline-flex items-center gap-1.5 transition-colors hover:text-white">
+        Volver arriba
+        <Icon name="ArrowRight" size={13} class="-rotate-90" />
+      </a>
+    </div>
+  </div>
+</footer>

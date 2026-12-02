@@ -1,0 +1,48 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import Logo from '@/components/ui/Logo.astro';
+import Icon from '@/components/ui/Icon.astro';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon.astro';
+import { business } from '@/data/business';
+import { whatsappUrl } from '@/utils/whatsapp';
+---
+
+<MainLayout
+  title={`Página no encontrada | ${business.name}`}
+  description="La página que buscas no existe. Vuelve al inicio o escríbenos por WhatsApp."
+  noindex
+>
+  <section class="flex min-h-[62vh] items-center bg-white py-20">
+    <div class="container-site text-center">
+      <a href="/" class="inline-block">
+        <Logo size="md" />
+        <span class="sr-only">Ir al inicio</span>
+      </a>
+
+      <p class="mt-10 text-[0.72rem] font-bold uppercase tracking-[0.2em] text-brand-purple">
+        Error 404
+      </p>
+      <h1 class="h2 mt-3">Esta página no existe</h1>
+      <p class="mx-auto mt-4 max-w-md text-[0.95rem] leading-relaxed text-ink-soft">
+        Puede que el enlace haya cambiado. Vuelve al inicio o escríbenos y te ayudamos a
+        encontrar lo que necesitas.
+      </p>
+
+      <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <a href="/" class="btn btn-primary">
+          <Icon name="ArrowRight" size={17} class="-rotate-180" />
+          Volver al inicio
+        </a>
+        <a
+          href={whatsappUrl(business.whatsappMessages.general)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary"
+        >
+          <WhatsAppIcon class="h-[18px] w-[18px]" />
+          Escríbenos por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+</MainLayout>

@@ -1,0 +1,80 @@
+---
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { testimonials, showTestimonialsSection } from '@/data/testimonials';
+---
+
+{
+  showTestimonialsSection && testimonials.length > 0 && (
+    <section class="bg-surface py-20 sm:py-24 lg:py-28">
+      <div class="container-site">
+        <SectionHeading
+          eyebrow="Testimonios"
+          title="La confianza se construye caso por caso"
+          subtitle="Estos espacios están reservados para experiencias reales de clientes, publicadas únicamente con su autorización."
+        />
+
+        <div class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {testimonials.map((testimonial, index) => (
+            <figure
+              class="card flex h-full flex-col p-6"
+              data-reveal
+              style={`--reveal-delay: ${index * 80}ms`}
+            >
+              <div class="flex items-start justify-between gap-3">
+                <Icon name="Quote" size={26} class="text-brand-purple/70" />
+                {testimonial.isPlaceholder && (
+                  <span class="badge badge-neutral">Ejemplo</span>
+                )}
+              </div>
+
+              <blockquote class="mt-5 flex-1 text-[0.92rem] leading-relaxed text-ink/80">
+                “{testimonial.quote}”
+              </blockquote>
+
+              {testimonial.rating !== null && (
+                <div class="mt-4 flex items-center gap-0.5" aria-label={`${testimonial.rating} de 5 estrellas`}>
+                  {Array.from({ length: 5 }).map((_, starIndex) => (
+                    <Icon
+                      name="Star"
+                      size={15}
+                      class={
+                        starIndex < (testimonial.rating ?? 0)
+                          ? 'fill-[#f5b301] text-[#f5b301]'
+                          : 'text-line-strong'
+                      }
+                    />
+                  ))}
+                </div>
+              )}
+
+              <figcaption class="mt-6 flex items-center gap-3 border-t border-line pt-5">
+                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-[#f6effd] text-[0.78rem] font-bold text-brand-purple">
+                  {testimonial.name
+                    .split(' ')
+                    .map((word) => word[0])
+                    .join('')
+                    .slice(0, 2)
+                    .toUpperCase()}
+                </span>
+                <div>
+                  <p class="text-[0.86rem] font-semibold text-ink">{testimonial.name}</p>
+                  <p class="mt-0.5 text-[0.72rem] text-ink-soft">
+                    {testimonial.isPlaceholder
+                      ? 'Testimonio de ejemplo'
+                      : 'Cliente verificado'}
+                  </p>
+                </div>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <p class="mt-6 flex items-center justify-center gap-2 text-center text-[0.78rem] text-ink/70">
+          <Icon name="Info" size={14} class="shrink-0" />
+          Reemplaza estos textos cuando tengas testimonios reales autorizados.
+        </p>
+      </div>
+    </section>
+  )
+}

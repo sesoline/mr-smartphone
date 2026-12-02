@@ -1,0 +1,23 @@
+---
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon.astro';
+import { business } from '@/data/business';
+import { whatsappUrl } from '@/utils/whatsapp';
+
+const waGeneral = whatsappUrl(business.whatsappMessages.general);
+---
+
+<a
+  href={waGeneral}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="group fixed right-5 z-[70] flex h-14 items-center overflow-hidden rounded-full px-4 text-white shadow-[0_18px_36px_-14px_rgba(90,35,220,0.8)] transition duration-300 hover:-translate-y-0.5 hover:brightness-105"
+  style="bottom: max(1.25rem, env(safe-area-inset-bottom)); background-image: var(--gradient-brand);"
+  aria-label="Escríbenos por WhatsApp"
+  title="Escríbenos por WhatsApp"
+  data-wa-float
+>
+  <WhatsAppIcon class="h-[26px] w-[26px] shrink-0" />
+  <span class="max-w-0 overflow-hidden whitespace-nowrap text-sm font-semibold opacity-0 transition-all duration-300 group-hover:ml-2.5 group-hover:max-w-[8rem] group-hover:opacity-100 group-focus-visible:ml-2.5 group-focus-visible:max-w-[8rem] group-focus-visible:opacity-100">
+    Escríbenos
+  </span>
+</a>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Reemplaza el dominio cuando publiques el sitio.
+Sitemap: https://mrsmartphone.example/sitemap-index.xml

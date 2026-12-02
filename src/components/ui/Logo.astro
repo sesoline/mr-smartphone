@@ -1,0 +1,88 @@
+---
+import { business } from '@/data/business';
+
+interface Props {
+  /** 'full' incluye el nombre; 'symbol' solo las rayas. */
+  variant?: 'full' | 'symbol';
+  /** 'dark' para fondos claros, 'light' para fondos oscuros, 'mono' usa currentColor. */
+  theme?: 'dark' | 'light' | 'mono';
+  size?: 'sm' | 'md' | 'lg';
+  class?: string;
+}
+
+const { variant = 'full', theme = 'dark', size = 'md', class: className = '' } = Astro.props;
+
+const isLight = theme === 'light';
+const isMono = theme === 'mono';
+
+const purple = isMono ? 'currentColor' : '#6B21A8';
+const blue = isMono ? 'currentColor' : '#2563EB';
+
+const sizes = {
+  sm: {
+    symbol: 'h-7',
+    word: 'text-[1.05rem]',
+    tagline: 'text-[0.4rem] tracking-[0.22em]',
+    gap: 'gap-2',
+  },
+  md: {
+    symbol: 'h-9',
+    word: 'text-[1.32rem]',
+    tagline: 'text-[0.46rem] tracking-[0.24em]',
+    gap: 'gap-2.5',
+  },
+  lg: {
+    symbol: 'h-14',
+    word: 'text-[2.1rem]',
+    tagline: 'text-[0.6rem] tracking-[0.26em]',
+    gap: 'gap-4',
+  },
+} as const;
+
+const s = sizes[size];
+
+const wordColor = isLight ? 'text-white' : isMono ? 'text-current' : 'text-ink';
+const taglineColor = isLight ? 'text-white/60' : isMono ? 'text-current/60' : 'text-ink-soft';
+---
+
+<span class:list={['inline-flex items-center leading-none', s.gap, className]}>
+  <svg
+    class:list={[s.symbol, 'w-auto shrink-0']}
+    viewBox="0 0 56 44"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-label={variant === 'symbol' ? business.name : undefined}
+    aria-hidden={variant === 'symbol' ? undefined : 'true'}
+  >
+    <g transform="translate(20 6) skewX(-20)">
+      <rect x="0" y="0" width="13" height="32" rx="4" fill={purple}></rect>
+      <rect x="15" y="0" width="13" height="32" rx="4" fill={blue}></rect>
+    </g>
+  </svg>
+
+  {
+    variant === 'full' && (
+      <span class="flex flex-col justify-center">
+        <span
+          class:list={[
+            'logo-word font-display font-extrabold italic leading-none tracking-[-0.055em] whitespace-nowrap',
+            s.word,
+            wordColor,
+          ]}
+        >
+          {business.name}
+        </span>
+        <span
+          class:list={[
+            'logo-tagline mt-1.5 font-semibold uppercase leading-none whitespace-nowrap',
+            s.tagline,
+            taglineColor,
+          ]}
+        >
+          {business.tagline}
+        </span>
+      </span>
+    )
+  }
+</span>
