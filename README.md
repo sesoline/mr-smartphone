@@ -232,7 +232,7 @@ Mantén `available: false` si el equipo ya no está en stock o elimina el objeto
 - `showTestimonialsSection` permite ocultar la sección.
 - Contiene las **4 reseñas reales** proporcionadas por el negocio.
 - Los nombres se muestran como “Cliente” porque no se entregaron nombres o iniciales autorizados. Puedes reemplazarlos cuando los tengas.
-- `title` es el título editorial de la reseña; el cuarto testimonio no trae título.
+- `title` es el título editorial de la reseña.
 - `recommended: true` muestra la etiqueta “Recomendado”.
 - `anonymous: true` muestra un icono de usuario en lugar de iniciales.
 - `rating` acepta un número de 1 a 5 o `null` para no mostrar estrellas.

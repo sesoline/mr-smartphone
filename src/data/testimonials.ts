@@ -57,6 +57,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     id: 'tecnico-aliado',
+    title: 'Confianza y buenos precios',
     name: 'Cliente',
     quote:
       'Llevé mi celular porque tenía un daño que necesitaba un equipo especializado para poder repararlo. Marlon me explicó la situación y me ayudó gestionando el arreglo con uno de sus técnicos aliados. Lo mejor fue que me salió mucho más económico que si hubiera ido directamente por mi cuenta. La verdad, se nota que busca ayudar al cliente y no simplemente cobrar por cobrar. ¡Mis próximos arreglos los hago con él, porque maneja muy buenos precios y es de confianza!',
