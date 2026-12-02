@@ -159,6 +159,10 @@ Para probar un enlace, abre el botón flotante o cualquier CTA y verifica que Wh
 
 ## 5. Contenido editable
 
+### Orden de las secciones
+
+El orden de la página se define en `src/pages/index.astro`. Los fondos alternan entre `bg-white` y `bg-surface`; si mueves una sección, revisa su clase de fondo para no dejar dos secciones seguidas con el mismo color. El orden del menú se edita en `navItems`, dentro de `Navbar.astro` y `Footer.astro`.
+
 ### Servicios — `src/data/services.ts`
 
 Cada servicio tiene `title`, `description`, `icon` y `badge` (`Android`, `iPhone` o `Android e iPhone`). Los iconos disponibles están en `src/components/ui/Icon.astro`.

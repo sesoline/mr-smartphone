@@ -6,7 +6,7 @@ import { testimonials, showTestimonialsSection } from '@/data/testimonials';
 
 {
   showTestimonialsSection && testimonials.length > 0 && (
-    <section class="bg-surface py-20 sm:py-24 lg:py-28">
+    <section class="bg-white py-20 sm:py-24 lg:py-28">
       <div class="container-site">
         <SectionHeading
           eyebrow="Testimonios"
@@ -17,7 +17,7 @@ import { testimonials, showTestimonialsSection } from '@/data/testimonials';
         <div class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {testimonials.map((testimonial, index) => (
             <figure
-              class="card flex h-full flex-col p-6"
+              class="card flex h-full flex-col p-6 shadow-[0_22px_50px_-40px_rgba(17,24,39,0.45)]"
               data-reveal
               style={`--reveal-delay: ${index * 80}ms`}
             >
