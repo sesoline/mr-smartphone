@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from '@/components/ui/Icon.astro';
+import SocialIcon from '@/components/ui/SocialIcon.astro';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon.astro';
 import FeatureRow from '@/components/FeatureRow.astro';
 import heroImage from '@/assets/images/taller-reparacion.png';
@@ -8,6 +9,12 @@ import { business } from '@/data/business';
 import { whatsappUrl } from '@/utils/whatsapp';
 
 const waRepair = whatsappUrl(business.whatsappMessages.repair);
+
+const socialLinks = [
+  { name: 'instagram' as const, label: 'Instagram', url: business.social.instagram },
+  { name: 'facebook' as const, label: 'Facebook', url: business.social.facebook },
+  { name: 'tiktok' as const, label: 'TikTok', url: business.social.tiktok },
+].filter((social) => social.url);
 ---
 
 <section id="inicio" class="relative isolate overflow-hidden bg-[#f7f8fa]">
@@ -26,8 +33,8 @@ const waRepair = whatsappUrl(business.whatsappMessages.repair);
           data-reveal
           style="--reveal-delay: 90ms"
         >
-          Reparación, diagnóstico y mantenimiento profesional para que tu dispositivo siga
-          contigo.
+          Reparación, diagnóstico y mantenimiento profesional en Bucaramanga para que tu
+          dispositivo siga contigo.
         </p>
 
         <div
@@ -55,10 +62,40 @@ const waRepair = whatsappUrl(business.whatsappMessages.repair);
           </a>
         </div>
 
+        {
+          socialLinks.length > 0 && (
+            <div
+              class="mt-6 flex items-center gap-3"
+              data-reveal
+              style="--reveal-delay: 210ms"
+            >
+              <span class="text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-ink-soft">
+                Síguenos
+              </span>
+              <span class="h-px w-6 bg-line-strong" aria-hidden="true"></span>
+              <ul class="flex items-center gap-2">
+                {socialLinks.map((social) => (
+                  <li>
+                    <a
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="flex h-10 w-10 items-center justify-center rounded-full border border-line-strong bg-white text-ink-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-[#e3d4f5] hover:text-brand-purple hover:shadow-[0_8px_18px_-12px_rgba(107,33,168,0.5)]"
+                      aria-label={`${social.label} de ${business.name} (se abre en otra pestaña)`}
+                    >
+                      <SocialIcon name={social.name} class="h-4 w-4" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+
         <div
-          class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.82rem] font-medium text-ink/70"
+          class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.82rem] font-medium text-ink/70"
           data-reveal
-          style="--reveal-delay: 230ms"
+          style="--reveal-delay: 260ms"
         >
           <span class="inline-flex items-center gap-2">
             <Icon name="BadgeCheck" size={16} class="text-brand-purple" />

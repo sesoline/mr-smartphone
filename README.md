@@ -41,7 +41,7 @@ MRsmartphone/
 │   ├── favicon-32x32.png        # Generado con scripts/generate-assets.mjs
 │   ├── apple-touch-icon.png     # Generado con scripts/generate-assets.mjs
 │   ├── og-image.jpg             # Imagen para compartir en redes (1200×630)
-│   ├── robots.txt               # Incluye el dominio (placeholder)
+│   ├── robots.txt               # Incluye el dominio (pendiente de actualizar)
 │   ├── site.webmanifest
 │   └── _headers                 # Cabeceras de caché y seguridad para Cloudflare
 ├── scripts/
@@ -107,20 +107,29 @@ Todo lo relacionado con el negocio vive en **`src/data/business.ts`**. No escrib
 | `mapsDestination` | Dirección escrita para Google Maps cuando no hay coordenadas. |
 | `hours` | Días y horario de atención. |
 | `social` | Instagram, Facebook y TikTok. Si están vacíos, no se muestran. |
+| `socialHandles` | Nombres visibles de las redes (por ejemplo, `@MR_Smartphone1`). |
 | `seo` | Título, descripción e imagen para buscadores y redes. |
 | `whatsappMessages` | Mensajes prellenados por contexto (general, reparación, equipos, ubicación, etc.). |
 
-### Datos provisionales que debes reemplazar
+### Datos ya configurados
 
-1. **WhatsApp:** `573000000000` / `+57 300 000 0000`.
-2. **Dirección y ciudad:** “Dirección por confirmar” / “Ciudad por confirmar”.
-3. **Coordenadas y `mapsDestination`:** vacíos.
-4. **Horario:** “Horario por confirmar”.
-5. **Dominio:** `https://mrsmartphone.example`.
-6. **Productos y testimonios:** ejemplos marcados como tal.
-7. **Correo y redes sociales:** vacíos.
+- **WhatsApp:** `+57 320 457 1816` (`573204571816`).
+- **Dirección:** Cra 10 #28-28, Bucaramanga, Santander, Colombia.
+- **Coordenadas:** `7.121322, -73.132471`.
+- **Horario:** lunes a sábado, 8:00 a. m. – 12:00 p. m. y 2:00 p. m. – 7:00 p. m.
+- **Correo:** `rojazmarlon11@gmail.com`.
+- **Instagram:** [@MR_Smartphone1](https://www.instagram.com/MR_Smartphone1/).
+- **Facebook:** [MR SmartPhone](https://www.facebook.com/profile.php?id=100083835849367).
+- **TikTok:** [@servicio.tcnico.mr](https://www.tiktok.com/@servicio.tcnico.mr).
 
-Cuando completes el WhatsApp y la dirección, cambia `isPlaceholder` a `false`. Al hacerlo, los datos estructurados (`telephone`, `address`, `geo`) se activan automáticamente.
+### Datos pendientes
+
+1. **Dominio final:** `https://mrsmartphone.example` sigue siendo el placeholder. Actualízalo en `astro.config.mjs`, `business.ts` y `robots.txt`.
+2. **Días y festivos:** confirmar si el horario aplica de lunes a sábado y si hay atención dominical o en festivos.
+3. **Productos y testimonios:** los actuales son ejemplos y están marcados como tal.
+4. **Fotografías reales del taller:** recomendado reemplazar las imágenes actuales.
+
+Las banderas `isPlaceholder` de WhatsApp y dirección ya están en `false`; por eso el JSON-LD publica `telephone`, `address`, `geo` y `hasMap`. Si cambias el número o la dirección, actualiza también esas banderas.
 
 ### Mapa y botones de navegación
 
@@ -134,8 +143,14 @@ Edita el arreglo `hours`:
 
 ```ts
 hours: [
-  { days: 'Lunes a viernes', hours: '9:00 a 18:00' },
-  { days: 'Sábado', hours: '9:00 a 13:00' },
+  {
+    days: 'Lunes a viernes',
+    slots: ['9:00 a. m. – 6:00 p. m.'],
+  },
+  {
+    days: 'Sábado',
+    slots: ['9:00 a. m. – 1:00 p. m.'],
+  },
 ],
 ```
 
@@ -288,7 +303,7 @@ Implementado:
 
 ### Datos estructurados responsables
 
-El JSON-LD **omite** teléfono, dirección y coordenadas mientras sean placeholders. Al completar `business.ts` y marcar `isPlaceholder: false`, se incluyen automáticamente. No se publican reseñas ni calificaciones inventadas.
+El JSON-LD ya incluye teléfono, dirección, coordenadas, correo, área de servicio y `sameAs` con Instagram y Facebook. Si vuelves a marcar los datos como `isPlaceholder: true`, se omiten automáticamente. No se publican reseñas ni calificaciones inventadas.
 
 Para mejorar la visibilidad local, después de publicar puedes crear/verificar el perfil en **Google Business Profile** y enviar el sitemap en **Google Search Console**.
 
@@ -333,14 +348,14 @@ Wrangler pedirá autenticación la primera vez.
 
 ## 9. Checklist antes de publicar
 
-- [ ] Número de WhatsApp real y `isPlaceholder: false`.
-- [ ] Dirección, ciudad y coordenadas reales.
-- [ ] Horarios definitivos.
+- [x] Número de WhatsApp real y `isPlaceholder: false`.
+- [x] Dirección, ciudad y coordenadas reales.
+- [x] Horario configurado (confirmar domingos y festivos).
 - [ ] Dominio actualizado en `astro.config.mjs`, `business.ts` y `robots.txt`.
 - [ ] Inventario real cargado (o sección ocultada).
 - [ ] Testimonios reales con autorización (o sección ocultada).
 - [ ] Fotografías reales del taller (recomendado).
-- [ ] Correo y redes sociales (opcionales).
+- [x] Correo, Instagram, Facebook y TikTok configurados.
 - [ ] Revisar precios y condiciones de garantía (no inventar).
 - [ ] `npm run check` sin errores.
 - [ ] `npm run build` sin errores.
@@ -379,5 +394,5 @@ Auditoría Lighthouse local (producción): **Accesibilidad 100, Buenas práctica
 - **Asistencia iPhone:** se presenta como un servicio coordinado con técnicos especializados aliados, tal como se solicitó. No se afirma que el negocio repare iPhone directamente.
 - **Sin datos inventados:** no se agregaron certificaciones, premios, años de experiencia, garantías, precios ni reseñas falsas.
 - **Marcas:** Android, iPhone y otras marcas mencionadas pertenecen a sus respectivos propietarios.
-- **Privacidad:** el sitio no tiene formularios ni recopila datos. La conversación ocurre en WhatsApp. Si se activa el mapa embebido, Google puede establecer cookies.
+- **Privacidad:** el sitio no tiene formularios ni recopila datos. La conversación ocurre en WhatsApp. El mapa embebido de Google ya está activo; Google puede establecer cookies, así que revisa si necesitas un aviso de privacidad según tu jurisdicción.
 - La carpeta externa `Imagenes no usar` no se utiliza en el sitio.

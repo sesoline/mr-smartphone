@@ -19,7 +19,7 @@ export const business = {
 
   /** Descripción corta usada en SEO y en el footer. */
   description:
-    'Reparación de celulares Android, cambio de pantalla y batería, diagnóstico técnico y soporte para iPhone con especialistas aliados.',
+    'Reparación de celulares Android en Bucaramanga: cambio de pantalla, batería, diagnóstico técnico y soporte para iPhone con especialistas aliados.',
 
   /** Dominio final. Debe coincidir con `site` en astro.config.mjs. */
   url: 'https://mrsmartphone.example',
@@ -34,21 +34,21 @@ export const business = {
    * - `display`: como se muestra en pantalla.
    */
   whatsapp: {
-    number: '573000000000',
-    display: '+57 300 000 0000',
-    isPlaceholder: true,
+    number: '573204571816',
+    display: '+57 320 457 1816',
+    isPlaceholder: false,
   },
 
   /** Correo de contacto (opcional). Déjalo vacío si no aplica. */
-  email: '',
+  email: 'rojazmarlon11@gmail.com',
 
   /** Dirección física. */
   address: {
-    street: 'Dirección por confirmar',
-    city: 'Ciudad por confirmar',
-    region: '',
+    street: 'Cra 10 #28-28',
+    city: 'Bucaramanga',
+    region: 'Santander',
     country: 'Colombia',
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
 
   /**
@@ -57,26 +57,36 @@ export const business = {
    * Déjalas en null mientras no tengas la ubicación real.
    */
   coordinates: {
-    lat: null as number | null,
-    lng: null as number | null,
+    lat: 7.121322 as number | null,
+    lng: -73.132471 as number | null,
   },
 
   /**
    * Dirección escrita que se usa para "Cómo llegar" cuando aún
    * no hay coordenadas. Ej: 'Cra. 10 # 20-30, Bogotá'.
    */
-  mapsDestination: '',
+  mapsDestination: 'Cra 10 #28-28, Bucaramanga, Santander, Colombia',
 
   /** Horarios de atención. */
   hours: [
-    { days: 'Lunes a sábado', hours: 'Horario por confirmar' },
+    {
+      days: 'Lunes a sábado',
+      slots: ['8:00 a. m. – 12:00 p. m.', '2:00 p. m. – 7:00 p. m.'],
+    },
   ],
 
   /** Redes sociales. Deja el valor vacío para ocultar el enlace. */
   social: {
-    instagram: '',
-    facebook: '',
-    tiktok: '',
+    instagram: 'https://www.instagram.com/MR_Smartphone1/',
+    facebook: 'https://www.facebook.com/profile.php?id=100083835849367',
+    tiktok: 'https://www.tiktok.com/@servicio.tcnico.mr',
+  },
+
+  /** Nombres visibles de las redes sociales. */
+  socialHandles: {
+    instagram: '@MR_Smartphone1',
+    facebook: 'Facebook',
+    tiktok: 'TikTok',
   },
 
   /** Zona de atención (opcional, se muestra como dato de confianza). */
@@ -84,9 +94,9 @@ export const business = {
 
   /** Metadatos SEO. */
   seo: {
-    title: 'MR SmartPhone | Reparación de celulares Android y iPhone',
+    title: 'MR SmartPhone | Reparación de celulares en Bucaramanga',
     description:
-      'Reparación de celulares Android, cambio de pantalla y batería, diagnóstico y soporte iPhone con especialistas aliados. Escríbenos por WhatsApp.',
+      'Reparación de celulares Android en Bucaramanga: cambio de pantalla y batería, diagnóstico y soporte iPhone con especialistas aliados. Escríbenos por WhatsApp.',
     ogImage: '/og-image.jpg',
     ogImageAlt: 'Mesa de trabajo con herramientas de reparación de celulares y el logo de MR SmartPhone',
   },

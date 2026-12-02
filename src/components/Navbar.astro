@@ -106,7 +106,7 @@ const waGeneral = whatsappUrl(business.whatsappMessages.general);
       <div class="mt-5 flex flex-col gap-2.5 text-sm text-ink-soft">
         <p class="flex items-center gap-2.5">
           <Icon name="Clock" size={17} class="text-brand-purple" />
-          {business.hours[0]?.days}: {business.hours[0]?.hours}
+          {business.hours[0]?.days}: {business.hours[0]?.slots.join(' y ')}
         </p>
         <p class="flex items-center gap-2.5">
           <Icon name="MapPin" size={17} class="text-brand-purple" />

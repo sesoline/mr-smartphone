@@ -1,6 +1,7 @@
 ---
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import Icon from '@/components/ui/Icon.astro';
+import SocialIcon from '@/components/ui/SocialIcon.astro';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon.astro';
 import { business } from '@/data/business';
 import {
@@ -69,7 +70,7 @@ const showAddress = !business.address.isPlaceholder;
                 {business.hours.map((schedule) => (
                   <li class="flex flex-wrap items-baseline gap-x-2 text-[0.88rem] text-ink">
                     <span class="font-medium">{schedule.days}</span>
-                    <span class="text-ink-soft">· {schedule.hours}</span>
+                    <span class="text-ink-soft">· {schedule.slots.join(' y ')}</span>
                   </li>
                 ))}
               </ul>
@@ -94,6 +95,65 @@ const showAddress = !business.address.isPlaceholder;
               </a>
             </div>
           </li>
+
+          {
+            (business.social.instagram || business.social.facebook) && (
+              <li class="flex gap-3.5">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f6effd] text-brand-purple">
+                  <Icon name="AtSign" size={19} />
+                </span>
+                <div>
+                  <p class="text-[0.72rem] font-bold uppercase tracking-[0.14em] text-ink-soft">
+                    Redes sociales
+                  </p>
+                  <div class="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-2">
+                    {business.social.instagram && (
+                      <a
+                        href={business.social.instagram}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 text-[0.88rem] font-medium text-ink transition-colors hover:text-brand-purple"
+                      >
+                        <SocialIcon
+                          name="instagram"
+                          class="h-[15px] w-[15px] text-brand-purple"
+                        />
+                        {business.socialHandles.instagram}
+                      </a>
+                    )}
+                    {business.social.facebook && (
+                      <a
+                        href={business.social.facebook}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 text-[0.88rem] font-medium text-ink transition-colors hover:text-brand-purple"
+                      >
+                        <SocialIcon
+                          name="facebook"
+                          class="h-[15px] w-[15px] text-brand-purple"
+                        />
+                        {business.socialHandles.facebook}
+                      </a>
+                    )}
+                    {business.social.tiktok && (
+                      <a
+                        href={business.social.tiktok}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 text-[0.88rem] font-medium text-ink transition-colors hover:text-brand-purple"
+                      >
+                        <SocialIcon
+                          name="tiktok"
+                          class="h-[15px] w-[15px] text-brand-purple"
+                        />
+                        {business.socialHandles.tiktok}
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </li>
+            )
+          }
         </ul>
 
         <div class="mt-8 flex flex-col gap-2.5 border-t border-line pt-6 sm:flex-row sm:flex-wrap">

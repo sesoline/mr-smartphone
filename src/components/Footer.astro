@@ -1,6 +1,7 @@
 ---
 import Logo from '@/components/ui/Logo.astro';
 import Icon from '@/components/ui/Icon.astro';
+import SocialIcon from '@/components/ui/SocialIcon.astro';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon.astro';
 import { business, currentYear } from '@/data/business';
 import { services } from '@/data/services';
@@ -17,9 +18,9 @@ const navItems = [
 ];
 
 const socials = [
-  { key: 'instagram', label: 'Instagram', url: business.social.instagram },
-  { key: 'facebook', label: 'Facebook', url: business.social.facebook },
-  { key: 'tiktok', label: 'TikTok', url: business.social.tiktok },
+  { key: 'instagram' as const, label: business.socialHandles.instagram, url: business.social.instagram },
+  { key: 'facebook' as const, label: business.socialHandles.facebook, url: business.social.facebook },
+  { key: 'tiktok' as const, label: business.socialHandles.tiktok, url: business.social.tiktok },
 ].filter((social) => social.url);
 
 const showAddress = !business.address.isPlaceholder;
@@ -57,10 +58,10 @@ const showAddress = !business.address.isPlaceholder;
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 text-sm transition-colors hover:text-white"
+                    class="inline-flex items-center gap-2 text-sm transition-colors hover:text-white"
                   >
+                    <SocialIcon name={social.key} class="h-4 w-4 text-white/55" />
                     {social.label}
-                    <Icon name="ExternalLink" size={13} />
                   </a>
                 </li>
               ))}
@@ -123,6 +124,7 @@ const showAddress = !business.address.isPlaceholder;
                     {business.address.street}
                     <br />
                     {business.address.city}
+                    {business.address.region && `, ${business.address.region}`}
                   </>
                 ) : (
                   'Escríbenos para conocer la dirección exacta.'
@@ -136,10 +138,12 @@ const showAddress = !business.address.isPlaceholder;
             <span>
               {
                 business.hours.map((schedule) => (
-                  <>
-                    {schedule.days}: {schedule.hours}
-                    <br />
-                  </>
+                  <span class="block">
+                    <span class="block text-white/80">{schedule.days}</span>
+                    {schedule.slots.map((slot) => (
+                      <span class="block">{slot}</span>
+                    ))}
+                  </span>
                 ))
               }
             </span>

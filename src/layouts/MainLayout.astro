@@ -47,6 +47,10 @@ if (!business.whatsapp.isPlaceholder) {
   jsonLd.telephone = `+${business.whatsapp.number.replace(/\D/g, '')}`;
 }
 
+if (business.email) {
+  jsonLd.email = business.email;
+}
+
 if (!business.address.isPlaceholder) {
   jsonLd.address = {
     '@type': 'PostalAddress',
@@ -54,6 +58,10 @@ if (!business.address.isPlaceholder) {
     addressLocality: business.address.city,
     ...(business.address.region ? { addressRegion: business.address.region } : {}),
     addressCountry: 'CO',
+  };
+  jsonLd.areaServed = {
+    '@type': 'City',
+    name: business.address.city,
   };
 }
 
@@ -63,6 +71,7 @@ if (business.coordinates.lat !== null && business.coordinates.lng !== null) {
     latitude: business.coordinates.lat,
     longitude: business.coordinates.lng,
   };
+  jsonLd.hasMap = `https://www.google.com/maps/search/?api=1&query=${business.coordinates.lat},${business.coordinates.lng}`;
 }
 
 const socialLinks = Object.values(business.social).filter(Boolean);

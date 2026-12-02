@@ -38,7 +38,7 @@ export function getGoogleMapsPlaceUrl(): string | null {
 export function getGoogleMapsEmbedUrl(): string | null {
   const query = getCoordinatesQuery();
   if (!query) return null;
-  return `https://www.google.com/maps?q=${encodeURIComponent(query)}&z=16&output=embed`;
+  return `https://www.google.com/maps?q=${encodeURIComponent(query)}&z=16&hl=es&output=embed`;
 }
 
 /** Enlace de navegación en Waze. */
