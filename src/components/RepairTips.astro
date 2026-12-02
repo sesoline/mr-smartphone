@@ -47,7 +47,6 @@ const waGeneral = whatsappUrl(business.whatsappMessages.diagnosis);
         repairTips.map((tip, index) => (
           <details
             class="card group overflow-hidden transition-colors duration-300 open:border-[#e3d4f5] open:shadow-[0_24px_48px_-38px_rgba(17,24,39,0.4)]"
-            open={index === 0}
             data-reveal
             style={`--reveal-delay: ${(index % 2) * 70}ms`}
           >

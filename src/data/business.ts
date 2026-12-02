@@ -44,7 +44,7 @@ export const business = {
 
   /** Dirección física. */
   address: {
-    street: 'Cra 10 #28-28',
+    street: 'Cra. 10 #28-28',
     city: 'Bucaramanga',
     region: 'Santander',
     country: 'Colombia',
@@ -77,14 +77,14 @@ export const business = {
 
   /** Redes sociales. Deja el valor vacío para ocultar el enlace. */
   social: {
-    instagram: 'https://www.instagram.com/MR_Smartphone1/',
+    instagram: 'https://www.instagram.com/mr_smartphone_1/',
     facebook: 'https://www.facebook.com/profile.php?id=100083835849367',
     tiktok: 'https://www.tiktok.com/@servicio.tcnico.mr',
   },
 
   /** Nombres visibles de las redes sociales. */
   socialHandles: {
-    instagram: '@MR_Smartphone1',
+    instagram: '@mr_smartphone_1',
     facebook: 'Facebook',
     tiktok: 'TikTok',
   },
@@ -114,6 +114,10 @@ export const business = {
       'Hola, quisiera solicitar un diagnóstico para mi celular.',
     device:
       'Hola, quisiera conocer los celulares disponibles.',
+    financing:
+      'Hola, quisiera información sobre la financiación de iPhone.',
+    accessories:
+      'Hola, quisiera conocer los accesorios disponibles.',
     location:
       'Hola, quisiera conocer los horarios de atención y la ubicación.',
     apple:

@@ -107,7 +107,7 @@ Todo lo relacionado con el negocio vive en **`src/data/business.ts`**. No escrib
 | `mapsDestination` | Dirección escrita para Google Maps cuando no hay coordenadas. |
 | `hours` | Días y horario de atención. |
 | `social` | Instagram, Facebook y TikTok. Si están vacíos, no se muestran. |
-| `socialHandles` | Nombres visibles de las redes (por ejemplo, `@MR_Smartphone1`). |
+| `socialHandles` | Nombres visibles de las redes (por ejemplo, `@mr_smartphone_1`). |
 | `seo` | Título, descripción e imagen para buscadores y redes. |
 | `whatsappMessages` | Mensajes prellenados por contexto (general, reparación, equipos, ubicación, etc.). |
 
@@ -118,7 +118,7 @@ Todo lo relacionado con el negocio vive en **`src/data/business.ts`**. No escrib
 - **Coordenadas:** `7.121322, -73.132471`.
 - **Horario:** lunes a sábado, 8:00 a. m. – 12:00 p. m. y 2:00 p. m. – 7:00 p. m.
 - **Correo:** `rojazmarlon11@gmail.com`.
-- **Instagram:** [@MR_Smartphone1](https://www.instagram.com/MR_Smartphone1/).
+- **Instagram:** [@mr_smartphone_1](https://www.instagram.com/mr_smartphone_1/).
 - **Facebook:** [MR SmartPhone](https://www.facebook.com/profile.php?id=100083835849367).
 - **TikTok:** [@servicio.tcnico.mr](https://www.tiktok.com/@servicio.tcnico.mr).
 
@@ -200,12 +200,19 @@ Cada consejo incluye:
 
 Los consejos están redactados con criterio de seguridad: no se recomienda arroz, calor, cargadores dudosos ni abrir el equipo sin herramientas.
 
-### Equipos disponibles — `src/data/products.ts`
+### Equipos, accesorios y financiación — `src/data/products.ts`
+
+La sección de ventas contiene dos bloques: **Equipos disponibles** y **Accesorios**.
 
 - `showProductsSection` permite ocultar toda la sección (`false`) sin tocar `index.astro`.
 - Si el arreglo `products` queda vacío, se muestra un estado alternativo con CTA de WhatsApp.
 - `isExample: true` agrega la etiqueta “Ejemplo”. Cámbialo a `false` solo con inventario real.
 - `price: null` muestra “Precio por confirmar”.
+- `brands` contiene las marcas que se muestran como texto: Samsung, Xiaomi, Motorola, realme y Google.
+- `financingHighlights` contiene los sellos de financiación: 36 meses, sin codeudor y aprobación inmediata.
+- `salesPromises` contiene los sellos comerciales: garantía, accesorios originales, calidad y servicio rápido.
+- `accessories` contiene las categorías del bloque de accesorios.
+- Los mensajes de WhatsApp de financiación y accesorios están en `business.whatsappMessages` (`financing` y `accessories`).
 - Para usar una foto real:
 
 ```ts
@@ -233,7 +240,7 @@ Preguntas y respuestas del acordeón. El contenido también se publica como dato
 
 ### “Por qué elegirnos” — `src/data/whyChooseUs.ts`
 
-Fortalezas del negocio. No se inventaron certificaciones, premios, años de experiencia ni garantías.
+Fortalezas del negocio. No se inventaron certificaciones, premios ni años de experiencia.
 
 ### Galería — `src/data/gallery.ts`
 
@@ -259,7 +266,7 @@ Para reemplazarlas:
 2. Actualiza el `import` en `Hero.astro`, `WhyChooseUs.astro` o `gallery.ts`.
 3. Ajusta `widths`, `sizes`, `alt` y la posición (`object-cover`, `object-bottom`, etc.) si cambia la composición.
 
-> La foto del local tiene un aviso luminoso con el texto “Tecnología Móvil”. Para evitar confusión con la marca, la sección “Nosotros” y la galería recortan la parte superior de la imagen. Si consigues una foto real del taller, reemplázala y elimina ese recorte.
+> Las fotografías actuales se mantienen. La sección “Nosotros” y la galería recortan la parte superior de la imagen para evitar que el aviso “Tecnología Móvil” genere confusión con la marca. Si más adelante reemplazas las fotos, ajusta el recorte.
 
 ### Favicon e imagen para compartir
 
@@ -303,7 +310,7 @@ Implementado:
 
 ### Datos estructurados responsables
 
-El JSON-LD ya incluye teléfono, dirección, coordenadas, correo, área de servicio y `sameAs` con Instagram y Facebook. Si vuelves a marcar los datos como `isPlaceholder: true`, se omiten automáticamente. No se publican reseñas ni calificaciones inventadas.
+El JSON-LD ya incluye teléfono, dirección, coordenadas, correo, área de servicio y `sameAs` con Instagram, Facebook y TikTok. Si vuelves a marcar los datos como `isPlaceholder: true`, se omiten automáticamente. No se publican reseñas ni calificaciones inventadas.
 
 Para mejorar la visibilidad local, después de publicar puedes crear/verificar el perfil en **Google Business Profile** y enviar el sitemap en **Google Search Console**.
 
@@ -356,6 +363,7 @@ Wrangler pedirá autenticación la primera vez.
 - [ ] Testimonios reales con autorización (o sección ocultada).
 - [ ] Fotografías reales del taller (recomendado).
 - [x] Correo, Instagram, Facebook y TikTok configurados.
+- [x] Contenido de ventas, accesorios y financiación cargado.
 - [ ] Revisar precios y condiciones de garantía (no inventar).
 - [ ] `npm run check` sin errores.
 - [ ] `npm run build` sin errores.
@@ -392,7 +400,8 @@ Auditoría Lighthouse local (producción): **Accesibilidad 100, Buenas práctica
 ## 12. Notas importantes
 
 - **Asistencia iPhone:** se presenta como un servicio coordinado con técnicos especializados aliados, tal como se solicitó. No se afirma que el negocio repare iPhone directamente.
-- **Sin datos inventados:** no se agregaron certificaciones, premios, años de experiencia, garantías, precios ni reseñas falsas.
+- **Datos comerciales confirmados:** la financiación (36 meses, sin codeudor y aprobación inmediata), los accesorios originales, la garantía, la calidad y el servicio rápido fueron confirmados por el negocio para publicarse. No se inventaron precios, modelos, disponibilidad ni reseñas.
+- **Fotografías:** las tres imágenes actuales se mantienen sin cambios en esta iteración.
 - **Marcas:** Android, iPhone y otras marcas mencionadas pertenecen a sus respectivos propietarios.
 - **Privacidad:** el sitio no tiene formularios ni recopila datos. La conversación ocurre en WhatsApp. El mapa embebido de Google ya está activo; Google puede establecer cookies, así que revisa si necesitas un aviso de privacidad según tu jurisdicción.
 - La carpeta externa `Imagenes no usar` no se utiliza en el sitio.

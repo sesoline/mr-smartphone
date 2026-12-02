@@ -4,13 +4,19 @@ import SectionHeading from '@/components/ui/SectionHeading.astro';
 import Icon from '@/components/ui/Icon.astro';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon.astro';
 import {
+  accessories,
+  brands,
+  financingHighlights,
   products,
+  salesPromises,
   showProductsSection,
 } from '@/data/products';
 import { business } from '@/data/business';
 import { whatsappProductUrl, whatsappUrl } from '@/utils/whatsapp';
 
 const waDevice = whatsappUrl(business.whatsappMessages.device);
+const waFinancing = whatsappUrl(business.whatsappMessages.financing);
+const waAccessories = whatsappUrl(business.whatsappMessages.accessories);
 ---
 
 {
@@ -20,9 +26,9 @@ const waDevice = whatsappUrl(business.whatsappMessages.device);
         <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
             align="left"
-            eyebrow="Equipos disponibles"
+            eyebrow="Equipos y accesorios"
             title="¿Buscas un celular nuevo?"
-            subtitle="Cuando hay stock, encuentras equipos revisados y listos para usar. La disponibilidad cambia con frecuencia: confírmala siempre por WhatsApp."
+            subtitle="Vendemos celulares Android e iPhone, accesorios originales y opciones de financiación. Confirma disponibilidad y condiciones por WhatsApp."
             class="max-w-2xl"
           />
 
@@ -38,115 +44,251 @@ const waDevice = whatsappUrl(business.whatsappMessages.device);
           </a>
         </div>
 
-        {products.length > 0 ? (
-          <>
-            <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {products.map((product, index) => (
-                <article
-                  class="card group relative overflow-hidden transition duration-300 hover:-translate-y-1 hover:shadow-[0_26px_50px_-36px_rgba(17,24,39,0.45)]"
-                  data-reveal
-                  style={`--reveal-delay: ${index * 70}ms`}
-                >
-                  <div class="relative aspect-[4/3] overflow-hidden border-b border-line bg-[#f3f4f7]">
-                    {product.image ? (
-                      <Image
-                        src={product.image}
-                        alt={`${product.brand} ${product.model}`}
-                        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                        widths={[360, 520, 720]}
-                        sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 90vw"
-                        loading="lazy"
-                        format="webp"
-                      />
-                    ) : (
-                      <div class="flex h-full flex-col items-center justify-center gap-3 text-ink-soft">
-                        <span class="flex h-20 w-20 items-center justify-center rounded-[1.4rem] bg-white text-ink-soft shadow-[0_16px_30px_-22px_rgba(17,24,39,0.5)] ring-1 ring-line">
-                          <Icon name="Smartphone" size={40} strokeWidth={1.2} />
-                        </span>
-                        <span class="text-[0.72rem] font-medium uppercase tracking-[0.14em]">
-                          Foto del equipo
-                        </span>
-                        <span class="text-[0.68rem] normal-case tracking-normal text-ink-soft/80">
-                          Agrega una imagen real
-                        </span>
-                      </div>
-                    )}
+        <!-- Marcas en texto, sin logos -->
+        <div class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2" data-reveal>
+          <span class="text-[0.66rem] font-bold uppercase tracking-[0.16em] text-ink/70">
+            Marcas que atendemos
+          </span>
+          <span class="hidden h-4 w-px bg-line-strong sm:block" aria-hidden="true"></span>
+          <ul class="flex flex-wrap items-center gap-x-5 gap-y-1">
+            {brands.map((brand) => (
+              <li class="text-[0.86rem] font-semibold tracking-[-0.01em] text-ink/70">
+                {brand}
+              </li>
+            ))}
+          </ul>
+        </div>
 
-                    {product.isExample && (
-                      <span class="badge badge-neutral absolute left-3 top-3 bg-white/90 backdrop-blur">
-                        Ejemplo
-                      </span>
-                    )}
+        <!-- Financiación: el gancho principal de ventas -->
+        <div
+          class="relative mt-8 overflow-hidden rounded-[1.75rem] bg-[#0b1220] p-6 text-white shadow-[0_36px_80px_-50px_rgba(17,24,39,0.8)] sm:p-8 lg:p-9"
+          data-reveal
+        >
+          <div class="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[#7c3aed]/30 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-28 left-1/2 h-64 w-64 rounded-full bg-[#2563eb]/20 blur-3xl"></div>
 
-                    {product.available && (
-                      <span class="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[0.65rem] font-semibold text-[#15803d] ring-1 ring-[#d9efe1] backdrop-blur">
-                        <span class="h-1.5 w-1.5 rounded-full bg-[#22c55e]"></span>
-                        Disponible
-                      </span>
-                    )}
-                  </div>
+          <div class="relative flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
+            <div class="max-w-2xl">
+              <div class="flex items-center gap-2.5">
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white">
+                  <Icon name="CreditCard" size={20} />
+                </span>
+                <span class="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-white/60">
+                  Financiación iPhone
+                </span>
+              </div>
 
-                  <div class="p-5">
-                    <p class="text-[0.66rem] font-bold uppercase tracking-[0.16em] text-ink-soft">
-                      {product.brand}
-                    </p>
-                    <h3 class="mt-1.5 text-[1.05rem] font-semibold text-ink">
-                      {product.model}
-                    </h3>
-                    <p class="mt-2 text-[0.84rem] leading-relaxed text-ink-soft">
-                      {product.description}
-                    </p>
+              <h3 class="mt-4 font-display text-[clamp(1.55rem,2.6vw,2.15rem)] font-bold leading-[1.08] tracking-[-0.035em] text-white">
+                Estrena tu iPhone con planes de pago flexibles
+              </h3>
+              <p class="mt-3 max-w-xl text-[0.9rem] leading-relaxed text-white/70">
+                Financia tu próximo iPhone de forma sencilla. Consulta las condiciones y los
+                requisitos directamente por WhatsApp.
+              </p>
 
-                    <div class="mt-5 flex items-center justify-between gap-3 border-t border-line pt-4">
-                      <span class="text-[0.88rem] font-semibold text-ink">
-                        {product.price ?? 'Precio por confirmar'}
-                      </span>
-                      <a
-                        href={whatsappProductUrl(`${product.brand} ${product.model}`)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1.5 text-[0.82rem] font-semibold text-brand-purple transition-colors hover:text-brand-violet after:absolute after:inset-0"
-                        aria-label={`Consultar disponibilidad del ${product.brand} ${product.model}`}
-                      >
-                        Consultar
-                        <Icon name="ArrowRight" size={14} />
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              ))}
+              <ul class="mt-5 flex flex-wrap gap-2">
+                {financingHighlights.map((item) => (
+                  <li class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-[0.72rem] font-semibold text-white/85">
+                    <Icon name="Check" size={13} class="text-[#c4b5fd]" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <p class="mt-6 flex items-center justify-center gap-2 text-center text-[0.78rem] text-ink/70">
-              <Icon name="Info" size={14} class="shrink-0" />
-              Los equipos mostrados son ejemplos editables hasta cargar el inventario real.
-            </p>
-          </>
-        ) : (
-          <div
-            class="mt-10 flex flex-col items-center gap-4 rounded-3xl border border-line bg-white px-6 py-14 text-center"
-            data-reveal
-          >
-            <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-brand-purple ring-1 ring-line">
-              <Icon name="Store" size={26} />
-            </span>
+            <div class="flex shrink-0 flex-col items-start gap-2.5 lg:items-end">
+              <a
+                href={waFinancing}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                <WhatsAppIcon class="h-[18px] w-[18px]" />
+                Quiero financiar mi iPhone
+              </a>
+              <p class="text-[0.7rem] leading-relaxed text-white/60 lg:text-right">
+                Consulta condiciones y requisitos por WhatsApp.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sellos comerciales confirmados -->
+        <div class="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4" data-reveal>
+          {salesPromises.map((promise) => (
+            <div class="flex items-center gap-2.5 rounded-xl border border-line bg-white px-3.5 py-3">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#f6effd] text-brand-purple">
+                <Icon name={promise.icon} size={16} />
+              </span>
+              <span class="text-[0.76rem] font-semibold leading-snug text-ink">
+                {promise.title}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <!-- Equipos -->
+        <div class="mt-12">
+          <div class="flex flex-wrap items-end justify-between gap-3" data-reveal>
             <div>
-              <h3 class="text-lg font-semibold text-ink">Inventario en actualización</h3>
-              <p class="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-soft">
-                Escríbenos y te contamos qué equipos están disponibles en este momento.
+              <p class="eyebrow">Equipos</p>
+              <h3 class="mt-2 font-display text-[1.7rem] font-bold tracking-[-0.03em] text-ink">
+                Equipos disponibles
+              </h3>
+            </div>
+            <p class="text-[0.8rem] text-ink/70">
+              Android e iPhone · disponibilidad por confirmar
+            </p>
+          </div>
+
+          {products.length > 0 ? (
+            <>
+              <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {products.map((product, index) => (
+                  <article
+                    class="card group relative overflow-hidden transition duration-300 hover:-translate-y-1 hover:shadow-[0_26px_50px_-36px_rgba(17,24,39,0.45)]"
+                    data-reveal
+                    style={`--reveal-delay: ${index * 70}ms`}
+                  >
+                    <div class="relative aspect-[4/3] overflow-hidden border-b border-line bg-[#f3f4f7]">
+                      {product.image ? (
+                        <Image
+                          src={product.image}
+                          alt={`${product.brand} ${product.model}`}
+                          class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                          widths={[360, 520, 720]}
+                          sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 90vw"
+                          loading="lazy"
+                          format="webp"
+                        />
+                      ) : (
+                        <div class="flex h-full flex-col items-center justify-center gap-3 text-ink-soft">
+                          <span class="flex h-20 w-20 items-center justify-center rounded-[1.4rem] bg-white text-ink-soft shadow-[0_16px_30px_-22px_rgba(17,24,39,0.5)] ring-1 ring-line">
+                            <Icon name="Smartphone" size={40} strokeWidth={1.2} />
+                          </span>
+                          <span class="text-[0.72rem] font-medium uppercase tracking-[0.14em]">
+                            Foto del equipo
+                          </span>
+                          <span class="text-[0.68rem] normal-case tracking-normal text-ink-soft/80">
+                            Agrega una imagen real
+                          </span>
+                        </div>
+                      )}
+
+                      {product.isExample && (
+                        <span class="badge badge-neutral absolute left-3 top-3 bg-white/90 backdrop-blur">
+                          Ejemplo
+                        </span>
+                      )}
+
+                      {product.available && (
+                        <span class="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[0.65rem] font-semibold text-[#15803d] ring-1 ring-[#d9efe1] backdrop-blur">
+                          <span class="h-1.5 w-1.5 rounded-full bg-[#22c55e]"></span>
+                          Disponible
+                        </span>
+                      )}
+                    </div>
+
+                    <div class="p-5">
+                      <p class="text-[0.66rem] font-bold uppercase tracking-[0.16em] text-ink/70">
+                        {product.brand}
+                      </p>
+                      <h4 class="mt-1.5 text-[1.05rem] font-semibold text-ink">
+                        {product.model}
+                      </h4>
+                      <p class="mt-2 text-[0.84rem] leading-relaxed text-ink-soft">
+                        {product.description}
+                      </p>
+
+                      <div class="mt-5 flex items-center justify-between gap-3 border-t border-line pt-4">
+                        <span class="text-[0.88rem] font-semibold text-ink">
+                          {product.price ?? 'Precio por confirmar'}
+                        </span>
+                        <a
+                          href={whatsappProductUrl(`${product.brand} ${product.model}`)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 text-[0.82rem] font-semibold text-brand-purple transition-colors hover:text-brand-violet after:absolute after:inset-0"
+                          aria-label={`Consultar disponibilidad del ${product.brand} ${product.model}`}
+                        >
+                          Consultar
+                          <Icon name="ArrowRight" size={14} />
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+
+              <p class="mt-6 flex items-center justify-center gap-2 text-center text-[0.78rem] text-ink/70">
+                <Icon name="Info" size={14} class="shrink-0" />
+                Los equipos mostrados son ejemplos editables hasta cargar el inventario real.
+              </p>
+            </>
+          ) : (
+            <div
+              class="mt-6 flex flex-col items-center gap-4 rounded-3xl border border-line bg-white px-6 py-14 text-center"
+              data-reveal
+            >
+              <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-brand-purple ring-1 ring-line">
+                <Icon name="Store" size={26} />
+              </span>
+              <div>
+                <h4 class="text-lg font-semibold text-ink">Inventario en actualización</h4>
+                <p class="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-soft">
+                  Escríbenos y te contamos qué equipos están disponibles en este momento.
+                </p>
+              </div>
+              <a
+                href={waDevice}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-sm"
+              >
+                <WhatsAppIcon class="h-[17px] w-[17px]" />
+                Consultar disponibilidad
+              </a>
+            </div>
+          )}
+        </div>
+
+        <!-- Accesorios -->
+        <div id="accesorios" class="mt-14 border-t border-line pt-10">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+            <div class="max-w-xl">
+              <p class="eyebrow">Accesorios</p>
+              <h3 class="mt-2 font-display text-[1.7rem] font-bold tracking-[-0.03em] text-ink">
+                Completa tu equipo
+              </h3>
+              <p class="mt-2 text-[0.9rem] leading-relaxed text-ink/70">
+                Forros, cargadores, audio y protección. Accesorios originales para tu celular;
+                consulta disponibilidad por WhatsApp.
               </p>
             </div>
             <a
-              href={waDevice}
+              href={waAccessories}
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-primary btn-sm"
+              class="btn btn-secondary btn-sm shrink-0 self-start sm:self-auto"
             >
               <WhatsAppIcon class="h-[17px] w-[17px]" />
-              Consultar disponibilidad
+              Consultar accesorios
             </a>
           </div>
-        )}
+
+          <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {accessories.map((accessory) => (
+              <div class="flex items-center gap-3 rounded-xl border border-line bg-white p-4">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#f6effd] text-brand-purple">
+                  <Icon name={accessory.icon} size={19} />
+                </span>
+                <span class="text-[0.8rem] font-semibold leading-snug text-ink">
+                  {accessory.title}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   )

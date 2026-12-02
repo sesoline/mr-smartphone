@@ -47,8 +47,8 @@ const faqJsonLd = {
       <div class="lg:col-span-8" data-reveal style="--reveal-delay: 80ms">
         <div class="card divide-y divide-line overflow-hidden">
           {
-            faqs.map((faq, index) => (
-              <details open={index === 0}>
+            faqs.map((faq) => (
+              <details>
                 <summary class="flex items-center justify-between gap-4 px-5 py-4.5 transition-colors hover:bg-surface-2 sm:px-6">
                   <span class="text-[0.92rem] font-semibold leading-snug text-ink sm:text-[0.95rem]">
                     {faq.question}

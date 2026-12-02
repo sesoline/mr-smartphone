@@ -56,3 +56,25 @@ export const products: Product[] = [
     available: true,
   },
 ];
+
+/** Marcas que el negocio atiende y comercializa. Se muestran como texto. */
+export const brands = ['Samsung', 'Xiaomi', 'Motorola', 'realme', 'Google'];
+
+/** Categorías de accesorios disponibles. */
+export const accessories = [
+  { title: 'Forros y carcasas', icon: 'Smartphone' },
+  { title: 'Cargadores y cables', icon: 'Plug' },
+  { title: 'Audio', icon: 'Headset' },
+  { title: 'Protección de pantalla', icon: 'ShieldCheck' },
+];
+
+/** Beneficios confirmados por el negocio para la financiación de iPhone. */
+export const financingHighlights = ['36 meses', 'Sin codeudor', 'Aprobación inmediata'];
+
+/** Sellos comerciales confirmados por el negocio. */
+export const salesPromises = [
+  { title: 'Garantía en todos los equipos', icon: 'ShieldCheck' },
+  { title: 'Accesorios originales', icon: 'BadgeCheck' },
+  { title: 'Calidad garantizada', icon: 'Sparkles' },
+  { title: 'Servicio rápido', icon: 'Zap' },
+];
