@@ -137,7 +137,7 @@ const waAccessories = whatsappUrl(business.whatsappMessages.accessories);
               </h3>
             </div>
             <p class="text-[0.8rem] text-ink/70">
-              Android e iPhone · disponibilidad por confirmar
+              Android e iPhone · confirma disponibilidad por WhatsApp
             </p>
           </div>
 
@@ -150,34 +150,27 @@ const waAccessories = whatsappUrl(business.whatsappMessages.accessories);
                     data-reveal
                     style={`--reveal-delay: ${index * 70}ms`}
                   >
-                    <div class="relative aspect-[4/3] overflow-hidden border-b border-line bg-[#f3f4f7]">
-                      {product.image ? (
-                        <Image
-                          src={product.image}
-                          alt={`${product.brand} ${product.model}`}
-                          class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                          widths={[360, 520, 720]}
-                          sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 90vw"
-                          loading="lazy"
-                          format="webp"
-                        />
-                      ) : (
-                        <div class="flex h-full flex-col items-center justify-center gap-3 text-ink-soft">
-                          <span class="flex h-20 w-20 items-center justify-center rounded-[1.4rem] bg-white text-ink-soft shadow-[0_16px_30px_-22px_rgba(17,24,39,0.5)] ring-1 ring-line">
-                            <Icon name="Smartphone" size={40} strokeWidth={1.2} />
-                          </span>
-                          <span class="text-[0.72rem] font-medium uppercase tracking-[0.14em]">
-                            Foto del equipo
-                          </span>
-                          <span class="text-[0.68rem] normal-case tracking-normal text-ink-soft/80">
-                            Agrega una imagen real
-                          </span>
-                        </div>
-                      )}
+                    <div class="relative aspect-square overflow-hidden border-b border-line bg-[#f3f4f7]">
+                      <Image
+                        src={product.image}
+                        alt={`${product.brand} ${product.model}`}
+                        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        style={product.imagePosition ? `object-position: ${product.imagePosition}` : undefined}
+                        widths={[360, 520, 720]}
+                        sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 90vw"
+                        loading="lazy"
+                        format="webp"
+                      />
 
                       {product.isExample && (
                         <span class="badge badge-neutral absolute left-3 top-3 bg-white/90 backdrop-blur">
                           Ejemplo
+                        </span>
+                      )}
+
+                      {product.badge && (
+                        <span class="absolute bottom-3 left-3 rounded-full bg-brand-purple px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.08em] text-white">
+                          {product.badge}
                         </span>
                       )}
 
@@ -196,9 +189,24 @@ const waAccessories = whatsappUrl(business.whatsappMessages.accessories);
                       <h4 class="mt-1.5 text-[1.05rem] font-semibold text-ink">
                         {product.model}
                       </h4>
-                      <p class="mt-2 text-[0.84rem] leading-relaxed text-ink-soft">
-                        {product.description}
-                      </p>
+                      <dl class="mt-3 space-y-1.5">
+                        {product.details.map((detail) => (
+                          <div class="flex items-baseline justify-between gap-3 text-[0.84rem]">
+                            <dt class="text-ink-soft">{detail.label}</dt>
+                            <dd class="text-right font-semibold text-ink">{detail.value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                      {product.highlights && product.highlights.length > 0 && (
+                        <ul class="mt-3 flex flex-wrap gap-1.5">
+                          {product.highlights.map((item) => (
+                            <li class="inline-flex items-center gap-1 rounded-full bg-[#f6effd] px-2.5 py-1 text-[0.7rem] font-semibold text-brand-purple">
+                              <Icon name="Check" size={12} />
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
 
                       <div class="mt-5 flex items-center justify-between gap-3 border-t border-line pt-4">
                         <span class="text-[0.88rem] font-semibold text-ink">
@@ -220,10 +228,17 @@ const waAccessories = whatsappUrl(business.whatsappMessages.accessories);
                 ))}
               </div>
 
-              <p class="mt-6 flex items-center justify-center gap-2 text-center text-[0.78rem] text-ink/70">
-                <Icon name="Info" size={14} class="shrink-0" />
-                Los equipos mostrados son ejemplos editables hasta cargar el inventario real.
-              </p>
+              {products.some((product) => product.isExample) ? (
+                <p class="mt-6 flex items-center justify-center gap-2 text-center text-[0.78rem] text-ink/70">
+                  <Icon name="Info" size={14} class="shrink-0" />
+                  Los equipos mostrados son ejemplos editables hasta cargar el inventario real.
+                </p>
+              ) : (
+                <p class="mt-6 flex items-center justify-center gap-2 text-center text-[0.78rem] text-ink/70">
+                  <Icon name="Info" size={14} class="shrink-0" />
+                  El inventario cambia con frecuencia: confirma disponibilidad y precio por WhatsApp.
+                </p>
+              )}
             </>
           ) : (
             <div

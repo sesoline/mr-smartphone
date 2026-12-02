@@ -1,58 +1,86 @@
 import type { ImageMetadata } from 'astro';
+import iphone15ProMax from '@/assets/images/iphone-15-pro-max.png';
+import iphone8Plus from '@/assets/images/iphone-8-plus.png';
+import galaxyA17 from '@/assets/images/galaxy-a17.png';
+
+export interface ProductDetail {
+  label: string;
+  value: string;
+}
 
 export interface Product {
   id: string;
   brand: string;
   model: string;
-  description: string;
-  /** Precio como texto. Déjalo en null para mostrar "Consultar precio". */
+  /** Datos clave del equipo: capacidad, estado, batería, etc. */
+  details: ProductDetail[];
+  /** Etiquetas cortas bajo los datos (ej. "Entrega inmediata"). */
+  highlights?: string[];
+  /** Etiqueta sobre la foto (ej. "Nuevo"). */
+  badge?: string;
+  /** Precio como texto. Déjalo en null para mostrar "Precio por confirmar". */
   price: string | null;
-  /** Fotografía real del equipo. Si es null se muestra un marcador limpio. */
-  image: ImageMetadata | null;
+  /** Fotografía real del equipo. */
+  image: ImageMetadata;
+  /** Encuadre de la foto dentro de la tarjeta cuadrada (CSS object-position). */
+  imagePosition?: string;
   /** Indica que el producto es un ejemplo y no inventario real. */
   isExample: boolean;
   available: boolean;
 }
 
 /**
- * ⚠️ PRODUCTOS DE EJEMPLO
- * Reemplaza estos elementos con tu inventario real o deja el arreglo
- * vacío para mostrar el estado "inventario en actualización".
+ * Inventario mostrado en la sección de equipos.
+ * Deja el arreglo vacío para mostrar el estado "inventario en actualización".
  */
 export const showProductsSection = true;
 
 export const products: Product[] = [
   {
-    id: 'ejemplo-android',
-    brand: 'Android',
-    model: 'Gama media',
-    description:
-      'Equipo de ejemplo. Reemplaza este texto con el modelo, almacenamiento y estado real del celular.',
-    price: null,
-    image: null,
-    isExample: true,
-    available: true,
-  },
-  {
-    id: 'ejemplo-iphone',
+    id: 'iphone-15-pro-max',
     brand: 'iPhone',
-    model: 'Modelo por confirmar',
-    description:
-      'Equipo de ejemplo. Agrega la capacidad, la condición de la batería y los accesorios incluidos.',
+    model: 'iPhone 15 Pro Max',
+    details: [
+      { label: 'Capacidad', value: '256 GB' },
+      { label: 'Estado', value: '10 de 10' },
+      { label: 'Batería', value: 'Gris 90% · Azul 92%' },
+    ],
+    highlights: ['Disponible en gris y azul'],
     price: null,
-    image: null,
-    isExample: true,
+    image: iphone15ProMax,
+    imagePosition: 'center 65%',
+    isExample: false,
     available: true,
   },
   {
-    id: 'ejemplo-gama-alta',
-    brand: 'Android',
-    model: 'Gama alta',
-    description:
-      'Equipo de ejemplo. La disponibilidad cambia con frecuencia: confírmala siempre por WhatsApp.',
+    id: 'iphone-8-plus',
+    brand: 'iPhone',
+    model: 'iPhone 8 Plus',
+    details: [
+      { label: 'Capacidad', value: '64 GB' },
+      { label: 'Estado', value: '9 de 10' },
+      { label: 'Batería', value: '100%' },
+    ],
     price: null,
-    image: null,
-    isExample: true,
+    image: iphone8Plus,
+    imagePosition: 'center 40%',
+    isExample: false,
+    available: true,
+  },
+  {
+    id: 'galaxy-a17',
+    brand: 'Samsung',
+    model: 'Galaxy A17',
+    details: [
+      { label: 'Capacidad', value: '128 GB' },
+      { label: 'Estado', value: 'Nuevo' },
+    ],
+    highlights: ['Entrega inmediata', 'Opción de financiamiento'],
+    badge: 'Nuevo',
+    price: null,
+    image: galaxyA17,
+    imagePosition: 'center',
+    isExample: false,
     available: true,
   },
 ];
