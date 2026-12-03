@@ -1,0 +1,15 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import WhyChooseUs from '@/components/WhyChooseUs.astro';
+import Gallery from '@/components/Gallery.astro';
+import { business } from '@/data/business';
+---
+
+<MainLayout
+  title={`Nosotros | ${business.name}`}
+  description="Conoce a MR SmartPhone: experiencia técnica, trato cercano y nuestro taller."
+>
+  <h1 class="sr-only">Nosotros</h1>
+  <WhyChooseUs />
+  <Gallery />
+</MainLayout>

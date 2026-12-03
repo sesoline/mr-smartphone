@@ -1,0 +1,15 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import Services from '@/components/Services.astro';
+import Testimonials from '@/components/Testimonials.astro';
+import { business } from '@/data/business';
+---
+
+<MainLayout
+  title={`Servicios | ${business.name}`}
+  description="Reparación de pantallas, baterías, diagnóstico técnico y soporte para celulares Android e iPhone en Bucaramanga. Mira lo que dicen nuestros clientes."
+>
+  <h1 class="sr-only">Servicios</h1>
+  <Services />
+  <Testimonials />
+</MainLayout>

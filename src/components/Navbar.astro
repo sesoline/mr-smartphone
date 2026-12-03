@@ -4,15 +4,9 @@ import Icon from '@/components/ui/Icon.astro';
 import WhatsAppIcon from '@/components/ui/WhatsAppIcon.astro';
 import { business } from '@/data/business';
 import { whatsappUrl } from '@/utils/whatsapp';
+import { navItems, normalizePath } from '@/data/navigation';
 
-const navItems = [
-  { id: 'inicio', label: 'Inicio' },
-  { id: 'servicios', label: 'Servicios' },
-  { id: 'nosotros', label: 'Nosotros' },
-  { id: 'equipos', label: 'Equipos' },
-  { id: 'consejos', label: 'Consejos' },
-  { id: 'ubicacion', label: 'Ubicación' },
-];
+const currentPath = normalizePath(Astro.url.pathname);
 
 const waGeneral = whatsappUrl(business.whatsappMessages.general);
 ---
@@ -20,7 +14,7 @@ const waGeneral = whatsappUrl(business.whatsappMessages.general);
 <header id="site-header" class="site-header">
   <div class="container-site grid h-[var(--header-h)] grid-cols-[auto_1fr_auto] items-center gap-2">
     <a
-      href="/#inicio"
+      href="/"
       class="shrink-0 rounded-lg"
     >
       <Logo size="md" class="max-[380px]:[&_.logo-word]:text-[1.08rem]" />
@@ -33,9 +27,9 @@ const waGeneral = whatsappUrl(business.whatsappMessages.general);
           navItems.map((item) => (
             <li>
               <a
-                href={`/#${item.id}`}
-                class="nav-link"
-                data-nav-link={item.id}
+                href={item.href}
+                class:list={['nav-link', { 'is-active': normalizePath(item.href) === currentPath }]}
+                aria-current={normalizePath(item.href) === currentPath ? 'page' : undefined}
               >
                 {item.label}
               </a>
@@ -79,8 +73,12 @@ const waGeneral = whatsappUrl(business.whatsappMessages.general);
           navItems.map((item) => (
             <li>
               <a
-                href={`/#${item.id}`}
-                class="flex items-center justify-between py-4 text-[1.02rem] font-medium text-ink"
+                href={item.href}
+                class:list={[
+                  'flex items-center justify-between py-4 text-[1.02rem] font-medium',
+                  normalizePath(item.href) === currentPath ? 'text-brand-purple' : 'text-ink',
+                ]}
+                aria-current={normalizePath(item.href) === currentPath ? 'page' : undefined}
                 data-mobile-link
               >
                 {item.label}
@@ -194,37 +192,4 @@ const waGeneral = whatsappUrl(business.whatsappMessages.general);
   };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
-
-  /* ----------------------------------------------------------
-     Resalta el enlace de la sección visible.
-     ---------------------------------------------------------- */
-  const navLinks = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-link]'));
-  const sections = navLinks
-    .map((link) => document.getElementById(link.dataset.navLink ?? ''))
-    .filter((section): section is HTMLElement => section !== null);
-
-  const setActive = (id: string) => {
-    navLinks.forEach((link) => {
-      const isActive = link.dataset.navLink === id;
-      link.classList.toggle('is-active', isActive);
-      if (isActive) {
-        link.setAttribute('aria-current', 'true');
-      } else {
-        link.removeAttribute('aria-current');
-      }
-    });
-  };
-
-  if ('IntersectionObserver' in window && sections.length > 0) {
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
-      { rootMargin: '-42% 0px -52% 0px', threshold: 0 },
-    );
-
-    sections.forEach((section) => sectionObserver.observe(section));
-  }
 </script>

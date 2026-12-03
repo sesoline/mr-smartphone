@@ -6,16 +6,9 @@ import WhatsAppIcon from '@/components/ui/WhatsAppIcon.astro';
 import { business, currentYear } from '@/data/business';
 import { services } from '@/data/services';
 import { whatsappUrl } from '@/utils/whatsapp';
+import { navItems } from '@/data/navigation';
 
 const waGeneral = whatsappUrl(business.whatsappMessages.general);
-const navItems = [
-  { id: 'inicio', label: 'Inicio' },
-  { id: 'servicios', label: 'Servicios' },
-  { id: 'nosotros', label: 'Nosotros' },
-  { id: 'equipos', label: 'Equipos' },
-  { id: 'consejos', label: 'Consejos' },
-  { id: 'ubicacion', label: 'Ubicación' },
-];
 
 const socials = [
   { key: 'instagram' as const, label: business.socialHandles.instagram, url: business.social.instagram },
@@ -30,7 +23,7 @@ const showAddress = !business.address.isPlaceholder;
   <div class="container-site py-14 lg:py-16">
     <div class="grid gap-10 lg:grid-cols-12 lg:gap-8">
       <div class="lg:col-span-4">
-        <a href="/#inicio" class="inline-block">
+        <a href="/" class="inline-block">
           <Logo theme="light" size="md" />
           <span class="sr-only">Ir al inicio</span>
         </a>
@@ -79,7 +72,7 @@ const showAddress = !business.address.isPlaceholder;
             navItems.map((item) => (
               <li>
                 <a
-                  href={`/#${item.id}`}
+                  href={item.href}
                   class="text-sm transition-colors hover:text-white"
                 >
                   {item.label}
@@ -99,7 +92,7 @@ const showAddress = !business.address.isPlaceholder;
             services.slice(0, 5).map((service) => (
               <li>
                 <a
-                  href="/#servicios"
+                  href="/servicios"
                   class="text-sm transition-colors hover:text-white"
                 >
                   {service.title}
@@ -185,7 +178,7 @@ const showAddress = !business.address.isPlaceholder;
       <p class="max-w-md sm:text-center">
         Las marcas mencionadas pertenecen a sus respectivos propietarios.
       </p>
-      <a href="/#inicio" class="inline-flex items-center gap-1.5 transition-colors hover:text-white">
+      <a href="/" class="inline-flex items-center gap-1.5 transition-colors hover:text-white">
         Volver arriba
         <Icon name="ArrowRight" size={13} class="-rotate-90" />
       </a>

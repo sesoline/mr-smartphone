@@ -1,0 +1,13 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import Location from '@/components/Location.astro';
+import { business } from '@/data/business';
+---
+
+<MainLayout
+  title={`Ubicación y contacto | ${business.name}`}
+  description="Encuentra MR SmartPhone, horarios de atención y cómo escribirnos por WhatsApp para coordinar tu visita."
+>
+  <h1 class="sr-only">Ubicación y contacto</h1>
+  <Location />
+</MainLayout>
