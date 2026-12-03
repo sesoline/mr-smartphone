@@ -7,6 +7,7 @@ import { whatsappUrl } from '@/utils/whatsapp';
 import { navItems, normalizePath } from '@/data/navigation';
 
 const currentPath = normalizePath(Astro.url.pathname);
+const isActive = (href: string) => normalizePath(href) === currentPath;
 
 const waGeneral = whatsappUrl(business.whatsappMessages.general);
 ---
@@ -28,8 +29,8 @@ const waGeneral = whatsappUrl(business.whatsappMessages.general);
             <li>
               <a
                 href={item.href}
-                class:list={['nav-link', { 'is-active': normalizePath(item.href) === currentPath }]}
-                aria-current={normalizePath(item.href) === currentPath ? 'page' : undefined}
+                class:list={['nav-link', { 'is-active': isActive(item.href) }]}
+                aria-current={isActive(item.href) ? 'page' : undefined}
               >
                 {item.label}
               </a>
@@ -39,157 +40,58 @@ const waGeneral = whatsappUrl(business.whatsappMessages.general);
       </ul>
     </nav>
 
-    <div class="flex items-center justify-end gap-2">
+    <div class="col-start-3 flex items-center justify-end gap-2">
       <a
         href={waGeneral}
         target="_blank"
         rel="noopener noreferrer"
-        class="btn btn-primary btn-sm !px-3 max-[359px]:!hidden md:!px-4"
+        class="btn btn-primary btn-sm !px-3 sm:!px-4"
         aria-label="Contáctanos por WhatsApp"
       >
         <WhatsAppIcon class="h-[18px] w-[18px]" />
         <span class="hidden xl:inline">Contáctanos por WhatsApp</span>
-        <span class="hidden md:inline xl:hidden">WhatsApp</span>
+        <span class="hidden sm:inline xl:hidden">WhatsApp</span>
       </a>
-
-      <button
-        id="menu-toggle"
-        type="button"
-        class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white text-ink transition-colors hover:bg-surface lg:hidden"
-        aria-label="Abrir menú"
-        aria-controls="mobile-menu"
-        aria-expanded="false"
-      >
-        <Icon name="Menu" size={22} class="menu-icon-open" />
-        <Icon name="X" size={22} class="menu-icon-close hidden" />
-      </button>
     </div>
   </div>
 
-  <!-- Menú móvil -->
-  <div id="mobile-menu" class="mobile-menu lg:hidden" aria-hidden="true">    <nav class="container-site py-3" aria-label="Navegación móvil">
-      <ul class="divide-y divide-line">
-        {
-          navItems.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                class:list={[
-                  'flex items-center justify-between py-4 text-[1.02rem] font-medium',
-                  normalizePath(item.href) === currentPath ? 'text-brand-purple' : 'text-ink',
-                ]}
-                aria-current={normalizePath(item.href) === currentPath ? 'page' : undefined}
-                data-mobile-link
-              >
-                {item.label}
-                <Icon name="ArrowRight" size={18} class="text-ink-soft" />
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-
-    <div class="container-site pb-6 pt-1">
-      <a
-        href={waGeneral}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn-primary w-full"
-      >
-        <WhatsAppIcon class="h-5 w-5" />
-        Escríbenos por WhatsApp
-      </a>
-
-      <div class="mt-5 flex flex-col gap-2.5 text-sm text-ink-soft">
-        <p class="flex items-center gap-2.5">
-          <Icon name="Clock" size={17} class="text-brand-purple" />
-          {business.hours[0]?.days}: {business.hours[0]?.slots.join(' y ')}
-        </p>
-        <p class="flex items-center gap-2.5">
-          <Icon name="MapPin" size={17} class="text-brand-purple" />
-          {business.address.isPlaceholder ? 'Atención local' : business.address.city}
-        </p>
-      </div>
-    </div>
-  </div>
+  <!-- Pestañas móviles: siempre visibles bajo la barra principal -->
+  <nav class="tabs-bar lg:hidden" aria-label="Navegación principal">
+    <ul class="container-site tabs-scroll flex items-stretch justify-between">
+      {
+        navItems.map((item) => (
+          <li class="shrink-0">
+            <a
+              href={item.href}
+              class:list={['nav-link tab-link', { 'is-active': isActive(item.href) }]}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {item.mobileIcon ? (
+                <>
+                  <Icon name={item.mobileIcon} size={20} />
+                  <span class="sr-only">{item.label}</span>
+                </>
+              ) : (
+                item.label
+              )}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
 </header>
-
-<div
-  id="menu-backdrop"
-  class="pointer-events-none fixed inset-0 z-40 bg-ink/25 opacity-0 backdrop-blur-[2px] transition-opacity duration-200 lg:hidden"
-  aria-hidden="true"
->
-</div>
 
 <script>
   const header = document.getElementById('site-header');
-  const toggle = document.getElementById('menu-toggle');
-  const menu = document.getElementById('mobile-menu');
-  const backdrop = document.getElementById('menu-backdrop');
-  const iconOpen = toggle?.querySelector<HTMLElement>('.menu-icon-open');
-  const iconClose = toggle?.querySelector<HTMLElement>('.menu-icon-close');
-  const mainContent = document.getElementById('contenido');
-  const footer = document.querySelector('footer');
-  const waFloat = document.querySelector<HTMLElement>('[data-wa-float]');
-
-  const setMenu = (open: boolean) => {
-    if (!toggle || !menu) return;
-    menu.classList.toggle('is-open', open);
-    menu.setAttribute('aria-hidden', String(!open));
-    backdrop?.classList.toggle('opacity-0', !open);
-    backdrop?.classList.toggle('pointer-events-none', !open);
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-    iconOpen?.classList.toggle('hidden', open);
-    iconClose?.classList.toggle('hidden', !open);
-    document.documentElement.classList.toggle('no-scroll', open);
-
-    // Evita que el foco o el lector de pantalla recorran el contenido oculto.
-    mainContent?.toggleAttribute('inert', open);
-    footer?.toggleAttribute('inert', open);
-    waFloat?.toggleAttribute('inert', open);
-
-    if (open) {
-      const firstLink = menu.querySelector<HTMLElement>('a');
-      firstLink?.focus({ preventScroll: true });
-    }
-  };
-
-  toggle?.addEventListener('click', () => {
-    setMenu(!(toggle.getAttribute('aria-expanded') === 'true'));
-  });
-
-  backdrop?.addEventListener('click', () => setMenu(false));
-
-  menu?.querySelectorAll<HTMLElement>('a').forEach((link) => {
-    link.addEventListener('click', () => setMenu(false));
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
-      setMenu(false);
-      toggle.focus();
-    }
-  });
-
-  document.addEventListener('click', (event) => {
-    if (
-      toggle?.getAttribute('aria-expanded') === 'true' &&
-      event.target instanceof Node &&
-      !header?.contains(event.target)
-    ) {
-      setMenu(false);
-    }
-  });
-
-  window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
-    if (event.matches) setMenu(false);
-  });
 
   const onScroll = () => {
     header?.classList.toggle('is-scrolled', window.scrollY > 8);
   };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+
+  // En pantallas muy angostas las pestañas pueden desbordar: centra la activa.
+  const activeTab = header?.querySelector<HTMLElement>('.tab-link.is-active');
+  activeTab?.scrollIntoView({ inline: 'center', block: 'nearest' });
 </script>

@@ -24,14 +24,15 @@
 
 :root {
   --gradient-brand: linear-gradient(110deg, #8b20d9 0%, #6326db 50%, #0878f9 100%);
-  --header-h: 72px;
+  --header-h: 60px;
+  --tabs-h: 44px;
   --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--header-h) + 14px);
+    scroll-padding-top: calc(var(--header-h) + var(--tabs-h) + 14px);
     -webkit-text-size-adjust: 100%;
     scrollbar-gutter: stable;
   }
@@ -262,30 +263,44 @@
     box-shadow: 0 8px 30px -24px rgb(17 24 39 / 0.32);
   }
 
-  .mobile-menu {
-    position: absolute;
-    inset-inline: 0;
-    top: 100%;
-    transform: translateY(-8px);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition:
-      opacity 0.24s var(--ease-soft),
-      transform 0.24s var(--ease-soft),
-      visibility 0.24s;
-    background: #fff;
-    border-bottom: 1px solid var(--color-line);
-    box-shadow: 0 24px 40px -30px rgb(17 24 39 / 0.4);
-    max-height: calc(100dvh - var(--header-h));
-    overflow-y: auto;
+  /* Pestañas móviles bajo la barra principal */
+  .tabs-bar {
+    border-top: 1px solid var(--color-line);
   }
 
-  .mobile-menu.is-open {
-    transform: translateY(0);
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
+  .tabs-scroll {
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-inline: 0.5rem;
+  }
+
+  .tabs-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-link {
+    height: var(--tabs-h);
+    padding-inline: 0.5rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .tab-link::after {
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0;
+  }
+
+  @media (min-width: 400px) {
+    .tab-link {
+      padding-inline: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    .tab-link::after {
+      left: 0.7rem;
+      right: 0.7rem;
+    }
   }
 
   /* ---------- Acordeones ---------- */
@@ -353,8 +368,12 @@
     }
   }
 
-  .no-scroll {
-    overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 72px;
+    --tabs-h: 0px;
   }
 }
 
@@ -384,13 +403,6 @@ html.js [data-reveal] {
 html.js [data-reveal].is-visible {
   opacity: 1;
   transform: none;
-}
-
-/* Oculta el botón flotante cuando el menú móvil está abierto. */
-html.no-scroll [data-wa-float] {
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(8px);
 }
 
 @media (prefers-reduced-motion: reduce) {
