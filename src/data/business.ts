@@ -114,7 +114,7 @@ export const business = {
     title: 'MR SmartPhone | Reparación de celulares en Bucaramanga',
     description:
       'Reparación de celulares en Bucaramanga: pantallas, baterías y diagnóstico. Venta de celulares, accesorios y financiación de iPhone. Escríbenos por WhatsApp.',
-    ogImage: '/og-image.jpg',
+    ogImage: '/og-tienda.jpg',
     ogImageAlt: 'Mesa de trabajo con herramientas de reparación de celulares y el logo de MR SmartPhone',
   },
 

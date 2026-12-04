@@ -40,7 +40,7 @@ MRsmartphone/
 │   ├── favicon.svg              # Símbolo de la marca
 │   ├── favicon-32x32.png        # Generado con scripts/generate-assets.mjs
 │   ├── apple-touch-icon.png     # Generado con scripts/generate-assets.mjs
-│   ├── og-image.jpg             # Imagen para compartir en redes (1200×630)
+│   ├── og-tienda.jpg            # Imagen para compartir en redes (1200×630)
 │   ├── robots.txt               # Incluye el dominio (pendiente de actualizar)
 │   ├── site.webmanifest
 │   └── _headers                 # Cabeceras de caché y seguridad para Cloudflare
@@ -276,7 +276,7 @@ Para reemplazarlas:
 ### Favicon e imagen para compartir
 
 - El logo vectorial está en `public/favicon.svg`.
-- La imagen Open Graph (`public/og-image.jpg`) usa la foto del taller y el logo.
+- La imagen Open Graph (`public/og-tienda.jpg`) usa la foto del mostrador y el logo. Si la cambias, usa un nombre de archivo nuevo: WhatsApp y Facebook guardan en caché la imagen por su URL.
 - Después de cambiar el logo o la foto principal:
 
 ```bash
