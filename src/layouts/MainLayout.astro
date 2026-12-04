@@ -34,7 +34,7 @@ const logoUrl = new URL('/favicon.svg', Astro.site).toString();
    ------------------------------------------------------------ */
 const jsonLd: Record<string, unknown> = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
+  '@type': ['LocalBusiness', 'ElectronicsStore'],
   '@id': `${business.url}#negocio`,
   name: business.name,
   description: business.description,
@@ -46,6 +46,13 @@ const jsonLd: Record<string, unknown> = {
 if (!business.whatsapp.isPlaceholder) {
   jsonLd.telephone = `+${business.whatsapp.number.replace(/\D/g, '')}`;
 }
+
+jsonLd.openingHoursSpecification = business.openingHoursSpec.map((slot) => ({
+  '@type': 'OpeningHoursSpecification',
+  dayOfWeek: slot.days,
+  opens: slot.opens,
+  closes: slot.closes,
+}));
 
 if (business.email) {
   jsonLd.email = business.email;

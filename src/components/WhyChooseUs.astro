@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Icon from '@/components/ui/Icon.astro';
 import { strengths } from '@/data/whyChooseUs';
-import localTaller from '@/assets/images/local-taller.png';
+import mesaDiagnostico from '@/assets/images/mesa-diagnostico.webp';
 ---
 
 <section id="nosotros" class="bg-surface py-20 sm:py-24 lg:py-28">
@@ -11,9 +11,9 @@ import localTaller from '@/assets/images/local-taller.png';
       <div class="relative order-2 lg:order-1" data-reveal>
         <div class="overflow-hidden rounded-[1.75rem] border border-white bg-white shadow-[0_40px_80px_-56px_rgba(17,24,39,0.55)]">
           <Image
-            src={localTaller}
-            alt="Estantería con accesorios y mesa de reparación del taller"
-            class="aspect-[5/4] w-full object-cover object-bottom"
+            src={mesaDiagnostico}
+            alt="Mesa de diagnóstico con tres celulares abiertos, baterías y herramientas ordenadas sobre una base verde"
+            class="aspect-[5/4] w-full object-cover object-center"
             widths={[480, 720, 960, 1200]}
             sizes="(min-width: 1024px) 560px, 92vw"
             loading="lazy"

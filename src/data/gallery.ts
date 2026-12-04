@@ -18,10 +18,10 @@ export interface GalleryItem {
  */
 export const galleryItems: GalleryItem[] = [
   {
-    id: 'mesa',
-    image: mesaReparacion,
-    title: 'Equipos en revisión',
-    alt: 'Varios celulares y una batería sobre la mesa de trabajo del taller',
+    id: 'herramientas',
+    image: tallerReparacion,
+    title: 'Herramientas de precisión',
+    alt: 'Herramientas de microelectrónica y un celular abierto sobre la mesa de trabajo',
     positionClass: 'object-center',
   },
   {
@@ -32,10 +32,10 @@ export const galleryItems: GalleryItem[] = [
     positionClass: 'object-bottom',
   },
   {
-    id: 'herramientas',
-    image: tallerReparacion,
-    title: 'Herramientas de precisión',
-    alt: 'Herramientas de microelectrónica y un celular abierto sobre la mesa de trabajo',
+    id: 'mesa',
+    image: mesaReparacion,
+    title: 'Equipos en revisión',
+    alt: 'Varios celulares y una batería sobre la mesa de trabajo del taller',
     positionClass: 'object-center',
   },
 ];

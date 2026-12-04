@@ -75,6 +75,23 @@ export const business = {
     },
   ],
 
+  /**
+   * Horario en formato para Google (datos estructurados). Mantenerlo
+   * igual al de `hours`: días en inglés, horas en formato 24 h.
+   */
+  openingHoursSpec: [
+    {
+      days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: '08:00',
+      closes: '12:00',
+    },
+    {
+      days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: '14:00',
+      closes: '19:00',
+    },
+  ],
+
   /** Redes sociales. Deja el valor vacío para ocultar el enlace. */
   social: {
     instagram: 'https://www.instagram.com/mr_smartphone_1/',
@@ -96,7 +113,7 @@ export const business = {
   seo: {
     title: 'MR SmartPhone | Reparación de celulares en Bucaramanga',
     description:
-      'Reparación de celulares Android en Bucaramanga: cambio de pantalla y batería, diagnóstico y soporte iPhone con especialistas aliados. Escríbenos por WhatsApp.',
+      'Reparación de celulares en Bucaramanga: pantallas, baterías y diagnóstico. Venta de celulares, accesorios y financiación de iPhone. Escríbenos por WhatsApp.',
     ogImage: '/og-image.jpg',
     ogImageAlt: 'Mesa de trabajo con herramientas de reparación de celulares y el logo de MR SmartPhone',
   },

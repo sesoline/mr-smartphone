@@ -8,10 +8,10 @@ export interface NavItem {
 /** Cada enlace abre su propia página; Equipos y Accesorios viven en Inicio. */
 export const navItems: NavItem[] = [
   { label: 'Inicio', href: '/', mobileIcon: 'House' },
-  { label: 'Servicios', href: '/servicios' },
-  { label: 'Nosotros', href: '/nosotros' },
-  { label: 'Consejos', href: '/consejos' },
-  { label: 'Ubicación', href: '/ubicacion' },
+  { label: 'Servicios', href: '/servicios/' },
+  { label: 'Nosotros', href: '/nosotros/' },
+  { label: 'Consejos', href: '/consejos/' },
+  { label: 'Ubicación', href: '/ubicacion/' },
 ];
 
 /** Normaliza una ruta para compararla (sin barra final). */
