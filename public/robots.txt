@@ -1,4 +1,4 @@
-# VISTA PREVIA: bloquear indexación. Al publicar el sitio definitivo,
-# restaurar "Allow: /" y el Sitemap con el dominio real.
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://mr-smartphone.uk/sitemap-index.xml
