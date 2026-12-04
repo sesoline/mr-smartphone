@@ -22,7 +22,7 @@ export const business = {
     'Reparación de celulares Android en Bucaramanga: cambio de pantalla, batería, diagnóstico técnico y soporte para iPhone con especialistas aliados.',
 
   /** Dominio final. Debe coincidir con `site` en astro.config.mjs. */
-  url: 'https://mrsmartphone.example',
+  url: 'https://mr-smartphone.uk',
 
   locale: 'es_CO',
   currency: 'COP',

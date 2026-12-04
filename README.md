@@ -124,7 +124,7 @@ Todo lo relacionado con el negocio vive en **`src/data/business.ts`**. No escrib
 
 ### Datos pendientes
 
-1. **Dominio final:** `https://mrsmartphone.example` sigue siendo el placeholder. Actualízalo en `astro.config.mjs`, `business.ts` y `robots.txt`.
+1. **Dominio final:** `https://mr-smartphone.uk` ya está configurado en `astro.config.mjs` y `business.ts`. Al quitar el noindex, restaura también el `Sitemap` en `robots.txt`.
 2. **Días y festivos:** confirmar si el horario aplica de lunes a sábado y si hay atención dominical o en festivos.
 3. **Productos:** las tarjetas de equipos siguen siendo ejemplos; los testimonios ya son reseñas reales.
 4. **Fotografías reales del taller:** recomendado reemplazar las imágenes actuales.

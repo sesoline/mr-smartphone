@@ -1,10 +1,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// NOTA: reemplaza `site` por el dominio real antes de publicar.
-// Se usa para el canonical, Open Graph y el sitemap.
+// Dominio de producción. Se usa para el canonical, Open Graph y el sitemap.
 export default defineConfig({
-  site: 'https://mrsmartphone.example',
+  site: 'https://mr-smartphone.uk',
   output: 'static',
   compressHTML: true,
   integrations: [sitemap()],
